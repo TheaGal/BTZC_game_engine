@@ -929,6 +929,8 @@
         - wait, i could just do a sort when the afa editor would be dirtied.
     - [ ] increase speed of knockback for anims:
         - parry heavycenter
+            - just a little bit!!!
+        - hurt heavycenter
 
 - [ ] make 3d texture for atmospheric scattering (128x32x32) (ref: https://simoncoenen.com/images/blog/010_doom_eternal_study/image15.png)
     - have amortization over 32 frames (on frame 1 update the directional light direction and camera position)
