@@ -911,7 +911,9 @@
     - [x] can you make the priority levels mix?
         - maybe having regions overlapping is an error??
         - i could make them mix by iterating thru the row idxs and then always sampling from base state and variant state every time (make sure base state has higher priority... but also they shouldn't be overlapping)
-    - [ ] add box selecting (click and drag select, with shift extending whats selected)
+    - [x] add box selecting (click and drag select, with shift extending whats selected)
+        - [x] implemented
+        - [x] fix not being able to start select above the 0th row idx
     - i feel like id feel a lot more confident that the AFAs are bug free if there were some kind of static analysis
     - [ ] make heavycenter and from-below parry AFAs
     - [ ] make heavycenter, from-above, and from below hurt AFAs
