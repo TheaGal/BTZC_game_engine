@@ -131,6 +131,30 @@
                     ],
                     "state_set": "st_hurt_receive",
                     "weight": 0.10000000149011612
+                },
+                {
+                    "min_max_range": [
+                        0.0,
+                        1000000.0
+                    ],
+                    "state_set": "st_hurt_receive_heavycenter",
+                    "weight": 0.10000000149011612
+                },
+                {
+                    "min_max_range": [
+                        0.0,
+                        1000000.0
+                    ],
+                    "state_set": "st_hurt_receive_above",
+                    "weight": 0.10000000149011612
+                },
+                {
+                    "min_max_range": [
+                        0.0,
+                        1000000.0
+                    ],
+                    "state_set": "st_hurt_receive_below",
+                    "weight": 0.10000000149011612
                 }
             ],
             "name": "ACTION_MAP_hurt"
@@ -175,6 +199,14 @@
                         1000000.0
                     ],
                     "state_set": "st_hurt_parry_heavycenter",
+                    "weight": 0.10000000149011612
+                },
+                {
+                    "min_max_range": [
+                        0.0,
+                        1000000.0
+                    ],
+                    "state_set": "st_hurt_parry_below",
                     "weight": 0.10000000149011612
                 }
             ],
@@ -4014,8 +4046,50 @@
         },
         {
             "base_state_name": "st_hurt_parry_left",
-            "regions": [],
+            "regions": [
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "root_motion_multi",
+                            "1"
+                        ],
+                        "cmd_name": "var_wr"
+                    },
+                    "end_frame": 47,
+                    "row_idx": 16,
+                    "start_frame": 40
+                }
+            ],
             "state_name": "st_hurt_parry_heavycenter"
+        },
+        {
+            "base_state_name": "st_hurt_parry_left",
+            "regions": [
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "jump_up"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 6,
+                    "row_idx": 14,
+                    "start_frame": 5
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "root_motion_multi",
+                            "1"
+                        ],
+                        "cmd_name": "var_wr"
+                    },
+                    "end_frame": 47,
+                    "row_idx": 16,
+                    "start_frame": 40
+                }
+            ],
+            "state_name": "st_hurt_parry_below"
         },
         {
             "base_state_name": "",
@@ -4469,6 +4543,21 @@
             "state_name": "st_hurt_receive"
         },
         {
+            "base_state_name": "st_hurt_receive",
+            "regions": [],
+            "state_name": "st_hurt_receive_heavycenter"
+        },
+        {
+            "base_state_name": "st_hurt_receive",
+            "regions": [],
+            "state_name": "st_hurt_receive_above"
+        },
+        {
+            "base_state_name": "st_hurt_receive",
+            "regions": [],
+            "state_name": "st_hurt_receive_below"
+        },
+        {
             "base_state_name": "",
             "regions": [
                 {
@@ -4561,6 +4650,11 @@
                 }
             ],
             "state_name": "st_hurt_receive_from_back"
+        },
+        {
+            "base_state_name": "",
+            "regions": [],
+            "state_name": "st_hitground_lyingfacefirst_getup"
         },
         {
             "base_state_name": "",

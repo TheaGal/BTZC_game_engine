@@ -50,7 +50,9 @@ BT::audio::impl::Audio_impl_FMOD::~Audio_impl_FMOD()
 
 void BT::audio::impl::Audio_impl_FMOD::update()
 {
-    BT::date_deadline(2026, 11, 30);  // @THEA: the below did have errors!! but now the way that key value pairs are erased in the used channels are better... perhaps. will have to see if there's still an error by this date
+    // BT::date_deadline(2026, 11, 30);  // @THEA: the below did have errors!! but now the way that key value pairs are erased in the used channels are better... perhaps. will have to see if there's still an error by this date
+    // @NOTE: 2026/11/29, there was an error. i think this needs something more robust or something? there def needs to be some kind of crash case
+    BT::date_deadline(2026, 12, 15);
 
     // Unload unused channels.
     std::vector<channel_key_t> stopped_channel_keys;
@@ -186,8 +188,14 @@ BT::audio::channel_key_t BT::audio::impl::Audio_impl_FMOD::play_snd_paused(snd_k
         throw std::runtime_error("Going to emplace another channel when they're already at max!!!");
 
     auto channel_key{ m_next_key++ };
+    static size_t s_debug_num_active_chan_emplaces{ 0 };  // @DEBUG
     m_alive_channels.emplace(channel_key,
                              Alive_channel{ .using_snd_key = key, .fmod_channel = channel });
+
+    s_debug_num_active_chan_emplaces++;  // @DEBUG
+    if (s_debug_num_active_chan_emplaces >= k_max_channels - 10)  // @DEBUG
+        BT_WARNF("it's getting close maybe?? s_debug_num_active_chan_emplaces: %zu",
+                 s_debug_num_active_chan_emplaces);
 
     return channel_key;
 }

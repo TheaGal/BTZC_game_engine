@@ -911,15 +911,43 @@
     - [x] can you make the priority levels mix?
         - maybe having regions overlapping is an error??
         - i could make them mix by iterating thru the row idxs and then always sampling from base state and variant state every time (make sure base state has higher priority... but also they shouldn't be overlapping)
+    - [ ] add box selecting (click and drag select, with shift extending whats selected)
+    - i feel like id feel a lot more confident that the AFAs are bug free if there were some kind of static analysis
+    - [ ] make heavycenter and from-below parry AFAs
+    - [ ] make heavycenter, from-above, and from below hurt AFAs
+        - [x] anims
+            - [x] heavycenter (Hurt_receive_heavycenter)
+            - [x] hitground, lie down facefirst, then get up (Hitground_lyingfacefirst_getup)
+            - [x] from-above (Hurt_receive_above)
+            - [x] from-below (Hurt_receive_below) (only transition to hitground anim when hit ground)
+        - [x] put into AFA editor
+        - [ ] make AFAs
+
+- [ ] make 3d texture for atmospheric scattering (128x32x32) (ref: https://simoncoenen.com/images/blog/010_doom_eternal_study/image15.png)
+    - have amortization over 32 frames (on frame 1 update the directional light direction and camera position)
+        - should this be blended from prev next?
+        - should camera position be quantized?
+    - [ ] include this 3d texture into fog
+    - [ ] draw last slice of 3d texture as skybox (use ndc quad after everything else is drawn onto the hdr color buffer to draw the 3d texture)
+    - [ ] measure performance (idk how you would for the compute shader but at least measure on windows)
+
+- [ ] require "--kaihatu" flag to open the application w the editor.
+    - have application draw ldr image to swapchain instead of imgui if no "--kaihatu" flag
+    - include imgui performance metrics in the corner with "--perf-metrics" flag (only available if no "--kaihatu")
+        - ofc the screen is still drawn to swapchain with this too
+    > this is mostly to test performance on the steam deck
+
+- [ ] add additive anim and AFA
+    - have AFA for additive anim, and it just plays the anim on top with AFA on top, and when the additive anim ends, the AFA ends too
+        - even if state set or state changes, the additive anim stays (so attach it to the animator itself)
+    - if another additive anim comes in, it will immediately play, interrupting the currently playing additive anim (so if hp/posture changes happen have it be the first frame of the AFA)
+    - to attach an additive anim, use `"watch_event_queue"` AFA func to watch an event queue, and then check the "additive animation" checkbox (when it's made) to additively add it
 
 - [ ] make camera rig for deathblow anim and posture break
     - see https://discord.com/channels/1563075165473083402/1573471576991469759
 
 - [ ] create projectile spawning
 - [ ] some fun: energy ball enemy shoots and you have to parry it back to each other until one of you gets hit.
-
-- [ ] require "--kaihatu" flag to open the application w the editor.
-    - have application draw ldr image to swapchain instead of imgui if no "--kaihatu" flag
 
 - [ ] fix sound playing on bones where the sound position updates to follow the bone every frame.
     - just update the sound positions in simulation ticks. that's where the bones and the audio engine update anyway.
