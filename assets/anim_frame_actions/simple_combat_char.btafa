@@ -1318,7 +1318,7 @@
                         "argv": [
                             "bonk.mp3",
                             "0  0.000000 0.000000 0.000000",
-                            "1.000000"
+                            "5.000000"
                         ],
                         "cmd_name": "play_sfx_oneshot"
                     },
@@ -4045,8 +4045,172 @@
             "state_name": "st_hurt_parry_right"
         },
         {
-            "base_state_name": "st_hurt_parry_left",
+            "base_state_name": "",
             "regions": [
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_exec_atk_combo_idx",
+                            "ACTION_MAP_attacks",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 0,
+                    "start_frame": 52
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_exec_mvt_idx",
+                            "ACTION_MAP_movements",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 1,
+                    "start_frame": 53
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_attack_press",
+                            "st_pc_attack_1cha",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 2,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_is_guard_released",
+                            "st_idle",
+                            "1"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 3,
+                    "start_frame": 53
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_is_grounded",
+                            "st_hold_guard_idle",
+                            "1"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 4,
+                    "start_frame": 53
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt_unguardable",
+                            "st_hurt_receive",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 6,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt",
+                            "st_hurt_guard",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 7,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_exec_guard_response",
+                            "st_ready_parry,st_hold_guard_idle",
+                            "1"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 9,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_guard_press",
+                            "st_ready_parry,st_hold_guard_idle",
+                            "1"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 10,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "request_new_attack_early"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 42,
+                    "row_idx": 12,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_exec_atk_combo_idx",
+                            "ACTION_MAP_attacks",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 46,
+                    "row_idx": 13,
+                    "start_frame": 42
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "request_new_attack"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 52,
+                    "row_idx": 14,
+                    "start_frame": 51
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "root_motion_multi",
+                            "receive_staged_root_motion_multi"
+                        ],
+                        "cmd_name": "var_wr"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 15,
+                    "start_frame": 0
+                },
                 {
                     "ctrl_cmd": {
                         "argv": [
@@ -4055,16 +4219,194 @@
                         ],
                         "cmd_name": "var_wr"
                     },
-                    "end_frame": 47,
+                    "end_frame": 49,
                     "row_idx": 16,
                     "start_frame": 40
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "clang.wav",
+                            "0  0.000000 0.000000 0.000000",
+                            "1.000000"
+                        ],
+                        "cmd_name": "play_sfx_oneshot"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 17,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "receive_atk_as_parry"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 18,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_posture_broken",
+                            "st_posture_break",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 3,
+                    "row_idx": 19,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_health_depleted",
+                            "st_health_depleted",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 3,
+                    "row_idx": 20,
+                    "start_frame": 0
                 }
             ],
             "state_name": "st_hurt_parry_heavycenter"
         },
         {
-            "base_state_name": "st_hurt_parry_left",
+            "base_state_name": "",
             "regions": [
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_exec_atk_combo_idx",
+                            "ACTION_MAP_attacks",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 0,
+                    "start_frame": 52
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_exec_mvt_idx",
+                            "ACTION_MAP_movements",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 1,
+                    "start_frame": 53
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_attack_press",
+                            "st_pc_attack_1cha",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 2,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_is_grounded",
+                            "st_hold_guard_idle",
+                            "1"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 3,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt_unguardable",
+                            "st_hurt_receive",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 6,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt",
+                            "st_hurt_guard",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 7,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_exec_guard_response",
+                            "st_ready_parry,st_hold_guard_idle",
+                            "1"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 9,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_guard_press",
+                            "st_ready_parry,st_hold_guard_idle",
+                            "1"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 61,
+                    "row_idx": 10,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "request_new_attack_early"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 42,
+                    "row_idx": 12,
+                    "start_frame": 41
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_exec_atk_combo_idx",
+                            "ACTION_MAP_attacks",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 46,
+                    "row_idx": 13,
+                    "start_frame": 42
+                },
                 {
                     "ctrl_cmd": {
                         "argv": [
@@ -4079,14 +4421,87 @@
                 {
                     "ctrl_cmd": {
                         "argv": [
+                            "request_new_attack"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 52,
+                    "row_idx": 14,
+                    "start_frame": 51
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "root_motion_multi",
+                            "receive_staged_root_motion_multi"
+                        ],
+                        "cmd_name": "var_wr"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 15,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
                             "root_motion_multi",
                             "1"
                         ],
                         "cmd_name": "var_wr"
                     },
-                    "end_frame": 47,
+                    "end_frame": 49,
                     "row_idx": 16,
                     "start_frame": 40
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "clang.wav",
+                            "0  0.000000 0.000000 0.000000",
+                            "1.000000"
+                        ],
+                        "cmd_name": "play_sfx_oneshot"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 17,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "receive_atk_as_parry"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 18,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_posture_broken",
+                            "st_posture_break",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 3,
+                    "row_idx": 19,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_health_depleted",
+                            "st_health_depleted",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 3,
+                    "row_idx": 20,
+                    "start_frame": 0
                 }
             ],
             "state_name": "st_hurt_parry_below"
@@ -4543,18 +4958,365 @@
             "state_name": "st_hurt_receive"
         },
         {
-            "base_state_name": "st_hurt_receive",
-            "regions": [],
+            "base_state_name": "",
+            "regions": [
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_is_grounded",
+                            "st_hitground_lyingfacefirst_getup",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 51,
+                    "row_idx": 3,
+                    "start_frame": 40
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt",
+                            "st_hitground_lyingfacefirst_getup",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 51,
+                    "row_idx": 7,
+                    "start_frame": 14
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "request_new_attack"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 38,
+                    "row_idx": 9,
+                    "start_frame": 37
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "root_motion_multi",
+                            "receive_staged_root_motion_multi"
+                        ],
+                        "cmd_name": "var_wr"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 11,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "root_motion_multi",
+                            "1"
+                        ],
+                        "cmd_name": "var_wr"
+                    },
+                    "end_frame": 51,
+                    "row_idx": 12,
+                    "start_frame": 40
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "classic_hurt.wav",
+                            "0  0.000000 0.000000 0.000000",
+                            "1.000000"
+                        ],
+                        "cmd_name": "play_sfx_oneshot"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 14,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "receive_atk_as_hurt"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 15,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_posture_broken",
+                            "st_posture_break",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 3,
+                    "row_idx": 16,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_health_depleted",
+                            "st_health_depleted",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 3,
+                    "row_idx": 17,
+                    "start_frame": 0
+                }
+            ],
             "state_name": "st_hurt_receive_heavycenter"
         },
         {
-            "base_state_name": "st_hurt_receive",
-            "regions": [],
+            "base_state_name": "",
+            "regions": [
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_is_grounded",
+                            "st_hitground_lyingfacefirst_getup",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 51,
+                    "row_idx": 3,
+                    "start_frame": 40
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt",
+                            "st_hitground_lyingfacefirst_getup",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 51,
+                    "row_idx": 7,
+                    "start_frame": 14
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "request_new_attack"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 38,
+                    "row_idx": 9,
+                    "start_frame": 37
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "root_motion_multi",
+                            "receive_staged_root_motion_multi"
+                        ],
+                        "cmd_name": "var_wr"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 11,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "root_motion_multi",
+                            "1"
+                        ],
+                        "cmd_name": "var_wr"
+                    },
+                    "end_frame": 51,
+                    "row_idx": 12,
+                    "start_frame": 40
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "classic_hurt.wav",
+                            "0  0.000000 0.000000 0.000000",
+                            "1.000000"
+                        ],
+                        "cmd_name": "play_sfx_oneshot"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 14,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "receive_atk_as_hurt"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 15,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_posture_broken",
+                            "st_posture_break",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 3,
+                    "row_idx": 16,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_health_depleted",
+                            "st_health_depleted",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 3,
+                    "row_idx": 17,
+                    "start_frame": 0
+                }
+            ],
             "state_name": "st_hurt_receive_above"
         },
         {
-            "base_state_name": "st_hurt_receive",
-            "regions": [],
+            "base_state_name": "",
+            "regions": [
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_is_grounded",
+                            "st_hitground_lyingfacefirst_getup",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 51,
+                    "row_idx": 3,
+                    "start_frame": 40
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt",
+                            "st_hitground_lyingfacefirst_getup",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 51,
+                    "row_idx": 7,
+                    "start_frame": 14
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "request_new_attack"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 38,
+                    "row_idx": 9,
+                    "start_frame": 37
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "root_motion_multi",
+                            "receive_staged_root_motion_multi"
+                        ],
+                        "cmd_name": "var_wr"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 11,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "root_motion_multi",
+                            "1"
+                        ],
+                        "cmd_name": "var_wr"
+                    },
+                    "end_frame": 51,
+                    "row_idx": 12,
+                    "start_frame": 40
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "jump_up"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 6,
+                    "row_idx": 13,
+                    "start_frame": 5
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "classic_hurt.wav",
+                            "0  0.000000 0.000000 0.000000",
+                            "1.000000"
+                        ],
+                        "cmd_name": "play_sfx_oneshot"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 14,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "receive_atk_as_hurt"
+                        ],
+                        "cmd_name": "var_mark_reeve"
+                    },
+                    "end_frame": 1,
+                    "row_idx": 15,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_posture_broken",
+                            "st_posture_break",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 3,
+                    "row_idx": 16,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_health_depleted",
+                            "st_health_depleted",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 3,
+                    "row_idx": 17,
+                    "start_frame": 0
+                }
+            ],
             "state_name": "st_hurt_receive_below"
         },
         {
@@ -4653,7 +5415,47 @@
         },
         {
             "base_state_name": "",
-            "regions": [],
+            "regions": [
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt",
+                            "ACTION_MAP_hurt",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 131,
+                    "row_idx": 0,
+                    "start_frame": 0
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_is_grounded",
+                            "st_idle",
+                            "1"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 131,
+                    "row_idx": 2,
+                    "start_frame": 120
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "hm_sate.wav",
+                            "0  0.000000 0.000000 0.000000",
+                            "1.000000"
+                        ],
+                        "cmd_name": "play_sfx_oneshot"
+                    },
+                    "end_frame": 54,
+                    "row_idx": 6,
+                    "start_frame": 50
+                }
+            ],
             "state_name": "st_hitground_lyingfacefirst_getup"
         },
         {

@@ -915,15 +915,20 @@
         - [x] implemented
         - [x] fix not being able to start select above the 0th row idx
     - i feel like id feel a lot more confident that the AFAs are bug free if there were some kind of static analysis
-    - [ ] make heavycenter and from-below parry AFAs
-    - [ ] make heavycenter, from-above, and from below hurt AFAs
+    - [x] make heavycenter and from-below parry AFAs
+    - [x] make heavycenter, from-above, and from below hurt AFAs
         - [x] anims
             - [x] heavycenter (Hurt_receive_heavycenter)
             - [x] hitground, lie down facefirst, then get up (Hitground_lyingfacefirst_getup)
             - [x] from-above (Hurt_receive_above)
             - [x] from-below (Hurt_receive_below) (only transition to hitground anim when hit ground)
         - [x] put into AFA editor
-        - [ ] make AFAs
+        - [x] make AFAs
+    - [ ] BUG: on AFA region paste, do a sort
+        - Just ended up printing errors for debug build... meh (it was a lot of work to do re sorting when some kind of change would happen)
+        - wait, i could just do a sort when the afa editor would be dirtied.
+    - [ ] increase speed of knockback for anims:
+        - parry heavycenter
 
 - [ ] make 3d texture for atmospheric scattering (128x32x32) (ref: https://simoncoenen.com/images/blog/010_doom_eternal_study/image15.png)
     - have amortization over 32 frames (on frame 1 update the directional light direction and camera position)
