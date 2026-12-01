@@ -895,7 +895,7 @@
         - had it for only if using mvt based input (as opposed to anim based input) but forgot that mvt based input doesn't necessarily mean being midair, so added it regardless of mvt type.
 - [x] add checkbox in phys obj config to set if standable or not
     - sets in .btscene that the chars are unstandable
-- [ ] fill in different parry and hurt types
+- [x] fill in different parry and hurt types
     - will need 2 action maps, one for getting hurt a certain way and another for parrying a certain way (guard will just be same awkward anim)
     - the action maps will have the same indexes as `enum class Atk_dir` since the `.action_idx` that comes in will be that number
     - make the stomp anim use its own Atk_dir so that the defender/receiver of the stomp will make the bonk sound and decrease its own health but less than a typical attack
@@ -924,9 +924,12 @@
             - [x] from-below (Hurt_receive_below) (only transition to hitground anim when hit ground)
         - [x] put into AFA editor
         - [x] make AFAs
-    - [ ] BUG: on AFA region paste, do a sort
+    - [x] BUG: on AFA region paste, do a sort
         - Just ended up printing errors for debug build... meh (it was a lot of work to do re sorting when some kind of change would happen)
         - wait, i could just do a sort when the afa editor would be dirtied.
+        - did it! it wasn't too bad, but if you can figure out how to scrub the timeline without deselecting regions, youll crash the app
+        - oh wait, you can have "play anim looped" turned on...
+        - [x] fixed; just prevent animator from updating unless all regions are sorted
     - [x] increase speed of knockback for anims:
         - parry heavycenter
             - just a little bit!!!
