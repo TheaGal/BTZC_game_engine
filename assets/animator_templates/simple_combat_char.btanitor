@@ -245,6 +245,11 @@
             "anim_name": "Hurt_guard"
         },
         {
+            "state_name": "st_hurt_guard_heavycenter",
+            "state_type": "single_anim",
+            "anim_name": "Hurt_guard_heavycenter"
+        },
+        {
             "state_name": "st_hurt_receive",
             "state_type": "single_anim",
             "anim_name": "Hurt_receive"

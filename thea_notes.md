@@ -927,10 +927,16 @@
     - [ ] BUG: on AFA region paste, do a sort
         - Just ended up printing errors for debug build... meh (it was a lot of work to do re sorting when some kind of change would happen)
         - wait, i could just do a sort when the afa editor would be dirtied.
-    - [ ] increase speed of knockback for anims:
+    - [x] increase speed of knockback for anims:
         - parry heavycenter
             - just a little bit!!!
+            - [x] looks good now. maybe could be a little quicker but moving on
         - hurt heavycenter
+            - [x] looks good, needs to be midair or something to show that hitground-lyingfacefirst-getup hasn't started yet
+                - maybe hold a diff pos and then at the last 5 frames transition to facefirst pose?
+                - [x] done
+        - add a Hurt_guard_heavycenter
+            - [x] done
 
 - [ ] make 3d texture for atmospheric scattering (128x32x32) (ref: https://simoncoenen.com/images/blog/010_doom_eternal_study/image15.png)
     - have amortization over 32 frames (on frame 1 update the directional light direction and camera position)
