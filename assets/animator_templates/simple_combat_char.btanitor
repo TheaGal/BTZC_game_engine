@@ -220,9 +220,24 @@
             "anim_name": "Mikiri_give"
         },
         {
-            "state_name": "st_hurt_parry",
+            "state_name": "st_hurt_parry_left",
             "state_type": "single_anim",
             "anim_name": "Hurt_parry_left"
+        },
+        {
+            "state_name": "st_hurt_parry_right",
+            "state_type": "single_anim",
+            "anim_name": "Hurt_parry_right"
+        },
+        {
+            "state_name": "st_hurt_parry_heavycenter",
+            "state_type": "single_anim",
+            "anim_name": "Hurt_parry_heavycenter"
+        },
+        {
+            "state_name": "st_hurt_parry_below",
+            "state_type": "single_anim",
+            "anim_name": "Hurt_parry_below"
         },
         {
             "state_name": "st_hurt_guard",
@@ -230,14 +245,39 @@
             "anim_name": "Hurt_guard"
         },
         {
+            "state_name": "st_hurt_guard_heavycenter",
+            "state_type": "single_anim",
+            "anim_name": "Hurt_guard_heavycenter"
+        },
+        {
             "state_name": "st_hurt_receive",
             "state_type": "single_anim",
             "anim_name": "Hurt_receive"
         },
         {
+            "state_name": "st_hurt_receive_heavycenter",
+            "state_type": "single_anim",
+            "anim_name": "Hurt_receive_heavycenter"
+        },
+        {
+            "state_name": "st_hurt_receive_above",
+            "state_type": "single_anim",
+            "anim_name": "Hurt_receive_above"
+        },
+        {
+            "state_name": "st_hurt_receive_below",
+            "state_type": "single_anim",
+            "anim_name": "Hurt_receive_below"
+        },
+        {
             "state_name": "st_hurt_receive_from_back",
             "state_type": "single_anim",
             "anim_name": "Hurt_receive_from_back"
+        },
+        {
+            "state_name": "st_hitground_lyingfacefirst_getup",
+            "state_type": "single_anim",
+            "anim_name": "Hitground_lyingfacefirst_getup"
         },
         {
             "state_name": "st_ready_parry",

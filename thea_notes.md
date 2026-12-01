@@ -879,22 +879,93 @@
 - [x] extend performance window to show gpu time
     - ooo pretty graphs!
 
-- [ ] make it so player can't stand on top of npc or cpu
+- [x] make it so player can't stand on top of npc or cpu
     - stomp is still good tho!
-- [ ] fill in different parry and hurt types
+    - [x] nit: adds a small 10 frame window where playchar can jump if press jump button before hit ground
+    - [x] change rotation order to YXZ and derive euler angle extraction math func
+    - [x] fix static physics objects not scaling
+    - [ ] ~~create a bit of a gym to make sure that wall sliding is enabled~~
+        - [ ] ~~add saving button for the scene~~
+            - DEFERRED: decide how to make the level editor once finish design plans for world editor
+        - hmm i want to have an "add gameobject" button too but i think that it needs to be a prefab-based system and maybe there's a prefab editor and then the values can get overridden in the actual .btscene file??
+    - [x] mark other characters with something to show that it should be not standable. maybe use a bit flag in userdata uint64?
+        - the userdata flag works. there needs to be something to slide off the character tho
+    - [x] make char slide off unstandable areas
+        - use the `ground_normal` var and really only work for if `ground_normal.y > 0`
+        - had it for only if using mvt based input (as opposed to anim based input) but forgot that mvt based input doesn't necessarily mean being midair, so added it regardless of mvt type.
+- [x] add checkbox in phys obj config to set if standable or not
+    - sets in .btscene that the chars are unstandable
+- [x] fill in different parry and hurt types
     - will need 2 action maps, one for getting hurt a certain way and another for parrying a certain way (guard will just be same awkward anim)
     - the action maps will have the same indexes as `enum class Atk_dir` since the `.action_idx` that comes in will be that number
     - make the stomp anim use its own Atk_dir so that the defender/receiver of the stomp will make the bonk sound and decrease its own health but less than a typical attack
-    - [ ] create descriptor for pbr.slang shader now that there's a shadow atlas image
+    - do i want the different anims be the same thing as one anim but in a blendtree or smth or do i want the anims be separate so then the AFAs are copied over?
+        - or is there a way to make an AFA variant or smth??
+    - ok after sleeping on it, there should be AFA variants. Where you can add to it but not subtract. i want to avoid the blendtree as much as possible (since it adds 2x runtime cost for nothing)
+        - after thinking about it, it seems pretty impossible to be able to subtract unless if there are ids attached or smth.
+            - so for now or for ever, just make it not removable, only add
+    - [x] when an error comes up, play a sound
+    - [x] throw error if base state name is not a base state (i.e. cannot have a variant of a variant)
+    - [x] show both states in AFA editor
+        - show base state in faded out, unclickable regions, and then variant state is regular
+    - [x] can you make the priority levels mix?
+        - maybe having regions overlapping is an error??
+        - i could make them mix by iterating thru the row idxs and then always sampling from base state and variant state every time (make sure base state has higher priority... but also they shouldn't be overlapping)
+    - [x] add box selecting (click and drag select, with shift extending whats selected)
+        - [x] implemented
+        - [x] fix not being able to start select above the 0th row idx
+    - i feel like id feel a lot more confident that the AFAs are bug free if there were some kind of static analysis
+    - [x] make heavycenter and from-below parry AFAs
+    - [x] make heavycenter, from-above, and from below hurt AFAs
+        - [x] anims
+            - [x] heavycenter (Hurt_receive_heavycenter)
+            - [x] hitground, lie down facefirst, then get up (Hitground_lyingfacefirst_getup)
+            - [x] from-above (Hurt_receive_above)
+            - [x] from-below (Hurt_receive_below) (only transition to hitground anim when hit ground)
+        - [x] put into AFA editor
+        - [x] make AFAs
+    - [x] BUG: on AFA region paste, do a sort
+        - Just ended up printing errors for debug build... meh (it was a lot of work to do re sorting when some kind of change would happen)
+        - wait, i could just do a sort when the afa editor would be dirtied.
+        - did it! it wasn't too bad, but if you can figure out how to scrub the timeline without deselecting regions, youll crash the app
+        - oh wait, you can have "play anim looped" turned on...
+        - [x] fixed; just prevent animator from updating unless all regions are sorted
+    - [x] increase speed of knockback for anims:
+        - parry heavycenter
+            - just a little bit!!!
+            - [x] looks good now. maybe could be a little quicker but moving on
+        - hurt heavycenter
+            - [x] looks good, needs to be midair or something to show that hitground-lyingfacefirst-getup hasn't started yet
+                - maybe hold a diff pos and then at the last 5 frames transition to facefirst pose?
+                - [x] done
+        - add a Hurt_guard_heavycenter
+            - [x] done
+
+- [ ] make 3d texture for atmospheric scattering (128x32x32) (ref: https://simoncoenen.com/images/blog/010_doom_eternal_study/image15.png)
+    - have amortization over 32 frames (on frame 1 update the directional light direction and camera position)
+        - should this be blended from prev next?
+        - should camera position be quantized?
+    - [ ] include this 3d texture into fog
+    - [ ] draw last slice of 3d texture as skybox (use ndc quad after everything else is drawn onto the hdr color buffer to draw the 3d texture)
+    - [ ] measure performance (idk how you would for the compute shader but at least measure on windows)
+
+- [ ] require "--kaihatu" flag to open the application w the editor.
+    - have application draw ldr image to swapchain instead of imgui if no "--kaihatu" flag
+    - include imgui performance metrics in the corner with "--perf-metrics" flag (only available if no "--kaihatu")
+        - ofc the screen is still drawn to swapchain with this too
+    > this is mostly to test performance on the steam deck
+
+- [ ] add additive anim and AFA
+    - have AFA for additive anim, and it just plays the anim on top with AFA on top, and when the additive anim ends, the AFA ends too
+        - even if state set or state changes, the additive anim stays (so attach it to the animator itself)
+    - if another additive anim comes in, it will immediately play, interrupting the currently playing additive anim (so if hp/posture changes happen have it be the first frame of the AFA)
+    - to attach an additive anim, use `"watch_event_queue"` AFA func to watch an event queue, and then check the "additive animation" checkbox (when it's made) to additively add it
 
 - [ ] make camera rig for deathblow anim and posture break
     - see https://discord.com/channels/1563075165473083402/1573471576991469759
 
 - [ ] create projectile spawning
 - [ ] some fun: energy ball enemy shoots and you have to parry it back to each other until one of you gets hit.
-
-- [ ] require "--kaihatu" flag to open the application w the editor.
-    - have application draw ldr image to swapchain instead of imgui if no "--kaihatu" flag
 
 - [ ] fix sound playing on bones where the sound position updates to follow the bone every frame.
     - just update the sound positions in simulation ticks. that's where the bones and the audio engine update anyway.
