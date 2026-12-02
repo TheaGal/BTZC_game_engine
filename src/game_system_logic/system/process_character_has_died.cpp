@@ -130,7 +130,7 @@ void BT::system::process_character_has_died(float_t const delta_time)
                 }
 
                 // @TODO: change the model into a ragdoll.
-                date_deadline(2026, 12, 1);
+                date_deadline(2027, 1, 1);
 
                 BT_TRACEF("Processed entity dying (entity: %u)", entity);
             }

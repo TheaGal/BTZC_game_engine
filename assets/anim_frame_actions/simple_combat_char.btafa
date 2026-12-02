@@ -620,6 +620,19 @@
                     "end_frame": 11,
                     "row_idx": 1,
                     "start_frame": 9
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt",
+                            "ACTION_MAP_hurt",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 11,
+                    "row_idx": 3,
+                    "start_frame": 0
                 }
             ],
             "state_name": "st_crouch_enter"
@@ -652,6 +665,19 @@
                     "end_frame": 5,
                     "row_idx": 2,
                     "start_frame": 4
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt",
+                            "ACTION_MAP_hurt",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 11,
+                    "row_idx": 4,
+                    "start_frame": 0
                 }
             ],
             "state_name": "st_crouch_from_getup"
@@ -695,6 +721,19 @@
                     "end_frame": 8,
                     "row_idx": 3,
                     "start_frame": 4
+                },
+                {
+                    "ctrl_cmd": {
+                        "argv": [
+                            "evq_on_hurt",
+                            "ACTION_MAP_hurt",
+                            "0"
+                        ],
+                        "cmd_name": "watch_event_queue"
+                    },
+                    "end_frame": 11,
+                    "row_idx": 5,
+                    "start_frame": 0
                 }
             ],
             "state_name": "st_crouch_getup"
