@@ -944,9 +944,33 @@
 - [ ] make 3d texture for atmospheric scattering (128x32x32) (ref: https://simoncoenen.com/images/blog/010_doom_eternal_study/image15.png)
     - have amortization over 32 frames (on frame 1 update the directional light direction and camera position)
         - should this be blended from prev next?
+            - REPLY: nah
         - should camera position be quantized?
-    - [ ] include this 3d texture into fog
-    - [ ] draw last slice of 3d texture as skybox (use ndc quad after everything else is drawn onto the hdr color buffer to draw the 3d texture)
+            - REPLY: im thinking that having set camera positions depending on the area (can just be just above the planet radius or if there's a space area have that) will be the way to go for "quantization"
+                - but if a dynamic camera is great, then let's do that instead!
+    - [x] generate atmospheric scattering 3d texture
+    - [x] make debug view
+        - [x] rename blit to copy in everywhere for the copy func
+    - [ ] include this 3d texture into fog (not amortized!!)
+        - 160x90x64 texture. should z be logarithmic? it could be a little hard to do a lookup on if so
+            - or rly easy bc it's designed to be logarithmic??
+            - either way, we do want more detail closer up (especially since the shadows will be higher quality)
+            - it would be cool to have terrain shadows and then include them in this fog thing
+        - [ ] REFACTOR: make new system for easily creating shaders
+            - inheritence? different versions for compute vs gfx?
+            - how are resources going to be passed back and forth?
+                - i was hoping for renderer.cpp to be able to hold onto handles of different things that could just be a void pointer, but at least it feels like giving resources
+                - then they could get properly transitioned from beginning to end of frame
+            - should we just try to do as much of an abstraction as possible? like closer to bare metal
+            - how should pipeline and descriptor set creation be streamlined?
+            - add hot swapped pipelines??
+        - [ ] ~~use depth image to march thru space~~
+            - this is incorrect
+    - [ ] make propagated 3d texture fog
+        - this is really simple, it just makes another 3d texture that propagates values down the depth
+        - it's so that lookup of the fog values can just be grabbing the depth and doing a 3d index lookup
+    - [ ] ~~draw last slice of 3d texture as skybox (use ndc quad after everything else is drawn onto the hdr color buffer to draw the 3d texture)~~
+        - this needs to be done a different way, if even wanted??
     - [ ] measure performance (idk how you would for the compute shader but at least measure on windows)
 
 - [ ] require "--kaihatu" flag to open the application w the editor.
