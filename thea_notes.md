@@ -956,6 +956,25 @@
             - or rly easy bc it's designed to be logarithmic??
             - either way, we do want more detail closer up (especially since the shadows will be higher quality)
             - it would be cool to have terrain shadows and then include them in this fog thing
+        - [ ] REFACTOR: make new system for managing image lifetimes
+            - have an `Extent` type that either can be a multiplier (based off render viewport size * a multiplier) or a static size
+                - if a multiplier, then have it watch a render view idx
+            - if an image is a multiplier size, then automatically destroy and recreate when a resize happens
+            - or if the render view gets destroyed, also destroy the images that use that render view
+            - Q: should descriptors get automatically recreated when this happens too?
+                - image views would automatically be recreated hmmm
+                - ok so now that there's a simple interface, now i gotta think about the descriptors and the `ImGui_ImplVulkan_Add/RemoveTexture()` func calls
+            - [ ] make interface for creating image that relies on render view extent times a multiplier
+                - maybe replace this with the VkExtent2D/3D?
+                - since a render view extent would be something like (1920, 1080, 1), then to make a half res 3d texture with 8 depth, it would be something like:
+                    ```cpp
+                    Extent3D{
+                        .width = 0.5,
+                        .height = 0.5,
+                        .depth = 8,
+                        .relative_to_render_view_size = true,
+                    };
+                    ```
         - [ ] REFACTOR: make new system for easily creating shaders
             - inheritence? different versions for compute vs gfx?
             - how are resources going to be passed back and forth?
