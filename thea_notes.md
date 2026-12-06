@@ -964,7 +964,8 @@
             - Q: should descriptors get automatically recreated when this happens too?
                 - image views would automatically be recreated hmmm
                 - ok so now that there's a simple interface, now i gotta think about the descriptors and the `ImGui_ImplVulkan_Add/RemoveTexture()` func calls
-            - [ ] make interface for creating image that relies on render view extent times a multiplier
+                - A: for now, i think these should be left alone but in the future another refactor pass should focus on how to handle descriptor recreation
+            - [x] make interface for creating image that relies on render view extent times a multiplier
                 - maybe replace this with the VkExtent2D/3D?
                 - since a render view extent would be something like (1920, 1080, 1), then to make a half res 3d texture with 8 depth, it would be something like:
                     ```cpp
@@ -975,6 +976,18 @@
                         .relative_to_render_view_size = true,
                     };
                     ```
+            - [x] rename `get_evaluated_extent()` to `get_extent()`, and then rename `get_extent()` the original to `get_input_extent()` or something
+            - [ ] remove commented out code (esp. `XXX_image.teardown()`)
+            - NOTE: confirmed `set_render_view_sizes()` happens before any `create_image()`!!!
+            - [ ] rename `initialize_image()` to `setup_image()` so it corresponds to `teardown_image()`
+            - Q: so how do we get the references be not broken? (bc it turns out we can't hand out the whole object, we gotta hand out references)
+                - `s_created_images` cannot be reallocated, but we could allocate a new page of memory?
+                - using `std::list`. how bad is memory fragmentation tho? we could page these
+                    - it really isn't that bad. most images are allocated one afte the other (offset 192), and a couple (probably clouds and others that are allocated in the shader file) were really off
+                    - it would be good to allocate them all together... oh wait, not necessary actually, bc they are only iterated over when recreating the swapchain or tearing down.
+                    - so is there a way to insert the std::list node at a specific spot??
+                    - well no that would be weird and memory dangerous to have even more memory management than the os
+                    - just keep using the profiler... if theres a problem fix it then
         - [ ] REFACTOR: make new system for easily creating shaders
             - inheritence? different versions for compute vs gfx?
             - how are resources going to be passed back and forth?
