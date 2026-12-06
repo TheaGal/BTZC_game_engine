@@ -956,7 +956,7 @@
             - or rly easy bc it's designed to be logarithmic??
             - either way, we do want more detail closer up (especially since the shadows will be higher quality)
             - it would be cool to have terrain shadows and then include them in this fog thing
-        - [ ] REFACTOR: make new system for managing image lifetimes
+        - [x] REFACTOR: make new system for managing image lifetimes
             - have an `Extent` type that either can be a multiplier (based off render viewport size * a multiplier) or a static size
                 - if a multiplier, then have it watch a render view idx
             - if an image is a multiplier size, then automatically destroy and recreate when a resize happens
@@ -977,9 +977,9 @@
                     };
                     ```
             - [x] rename `get_evaluated_extent()` to `get_extent()`, and then rename `get_extent()` the original to `get_input_extent()` or something
-            - [ ] remove commented out code (esp. `XXX_image.teardown()`)
+            - [x] remove commented out code (esp. `XXX_image.teardown()`)
             - NOTE: confirmed `set_render_view_sizes()` happens before any `create_image()`!!!
-            - [ ] rename `initialize_image()` to `setup_image()` so it corresponds to `teardown_image()`
+            - [x] rename `initialize_image()` to `setup_image()` so it corresponds to `teardown_image()`
             - Q: so how do we get the references be not broken? (bc it turns out we can't hand out the whole object, we gotta hand out references)
                 - `s_created_images` cannot be reallocated, but we could allocate a new page of memory?
                 - using `std::list`. how bad is memory fragmentation tho? we could page these
