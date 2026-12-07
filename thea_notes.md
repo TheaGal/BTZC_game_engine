@@ -996,6 +996,69 @@
             - should we just try to do as much of an abstraction as possible? like closer to bare metal
             - how should pipeline and descriptor set creation be streamlined?
             - add hot swapped pipelines??
+            - [ ] extract push constants from shader reflection
+                - if push constants in any other stage than vertex/compute, then throw exception
+                - mmmm the most important part is creating the `VkPushConstantRange` so shader creation is streamlined.
+                - but a template could at least confirm that the reflection push constants and cpu side struct for push constants are the same size
+                    - do this
+            - [ ] for graphics shader, give an `Allocated_image` as something to extract format from
+                - i was thinking using it to extract dimensions too but that isn't necessary bc of the dynamic state.
+                - honestly just passing in the vkformat is enough for this; no need to pass in `Allocated_image`
+            - [x] make a default pipeline and pipeline layout setup scheme, and shaders that deviate can edit a copy of that struct to make their special pipelines
+                - one version for gfx
+                - one version for compute?? (would that even be possible??)
+                - pipeline differences:
+                    - sprite:
+                        - diff push consts
+                        - only all_textures desc set
+                        - diff vertex binding
+                        - diff color attachment format
+                        - remove depth check
+                        - add blend attachment
+                    - directional_light_shadow:
+                        - diff push consts
+                        - no desc sets (@TODO: remove the unused desc sets)
+                        - diff color attachment format
+                        - enable depth clamp
+                    - debug_color_wireframe:
+                        - diff push consts
+                        - no desc sets
+                        - add blend attachment
+                        - specify polygon mode fill (but this is also default behavior too)
+                    - debug_color_grad_line:
+                        - diff push consts
+                        - no desc sets
+                        - diff vertex binding
+                        - line topology
+                        - disable backface culling (not necessary since already line primitive)
+                    - basic_diffuse:
+                        - diff push consts
+                        - no desc sets
+
+                > it feels like the only things that really need changing are push consts, which desc sets are included, vertex binding, and image formats. other things can be edited after the fact?
+                > also, the images don't need to be provided, just the formats (depth format, hdr rgba format, hdr r format, sdr rgba format are the 4 types it seems like)
+
+                - so here's the interface:
+                ```cpp
+                // Like shader_pbr.
+                Pipeline_config my_pipeline =
+                    Shader::make_pipeline_config(sizeof(My_custom_push_consts),
+                        { g.shadow_atlas_texture_descriptor_layout,
+                          g.all_textures_descriptor_layout },
+                        Shader::default_vertex_description(),
+                        FORMAT_HDR_RGBA,
+                        FORMAT_DEPTH,
+                        {
+                            // optional settings here (default is always false!!!!)
+                            .enable_blending = true,
+                            .disable_depth_test = true,
+                            .disable_depth_write = true,
+                            .enable_depth_clamp = true,
+                        });
+                ```
+            
+            - [ ] do this again but for compute shaders
+
         - [ ] ~~use depth image to march thru space~~
             - this is incorrect
     - [ ] make propagated 3d texture fog
