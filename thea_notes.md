@@ -1057,7 +1057,8 @@
                         });
                 ```
             
-            - [ ] do this again but for compute shaders
+            - [x] do this again but for compute shaders
+                - pipeline differences: mmm they were all pretty much the same
 
         - [ ] ~~use depth image to march thru space~~
             - this is incorrect
