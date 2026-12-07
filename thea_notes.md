@@ -988,7 +988,7 @@
                     - so is there a way to insert the std::list node at a specific spot??
                     - well no that would be weird and memory dangerous to have even more memory management than the os
                     - just keep using the profiler... if theres a problem fix it then
-        - [ ] REFACTOR: make new system for easily creating shaders
+        - [x] REFACTOR: make new system for easily creating shaders
             - inheritence? different versions for compute vs gfx?
             - how are resources going to be passed back and forth?
                 - i was hoping for renderer.cpp to be able to hold onto handles of different things that could just be a void pointer, but at least it feels like giving resources
@@ -996,12 +996,12 @@
             - should we just try to do as much of an abstraction as possible? like closer to bare metal
             - how should pipeline and descriptor set creation be streamlined?
             - add hot swapped pipelines??
-            - [ ] extract push constants from shader reflection
+            - [ ] ~~extract push constants from shader reflection~~  im too lazy to
                 - if push constants in any other stage than vertex/compute, then throw exception
                 - mmmm the most important part is creating the `VkPushConstantRange` so shader creation is streamlined.
                 - but a template could at least confirm that the reflection push constants and cpu side struct for push constants are the same size
                     - do this
-            - [ ] for graphics shader, give an `Allocated_image` as something to extract format from
+            - [ ] ~~for graphics shader, give an `Allocated_image` as something to extract format from~~  not needed since just needed the format
                 - i was thinking using it to extract dimensions too but that isn't necessary bc of the dynamic state.
                 - honestly just passing in the vkformat is enough for this; no need to pass in `Allocated_image`
             - [x] make a default pipeline and pipeline layout setup scheme, and shaders that deviate can edit a copy of that struct to make their special pipelines
@@ -1059,6 +1059,8 @@
             
             - [x] do this again but for compute shaders
                 - pipeline differences: mmm they were all pretty much the same
+
+            > in the future, i think having the compute shaders especially handle the dispatch, descriptor sets, and binding all in one func would be great. graphics pipelines would be way more complex tho!
 
         - [ ] ~~use depth image to march thru space~~
             - this is incorrect
