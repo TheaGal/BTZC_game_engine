@@ -177,6 +177,10 @@ set(ASSET_DIR_FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/skinned_model.shadrefl
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/sprite.shader
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/sprite.shadrefl
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/volumetric_fog_per_depth_slice.shader
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/volumetric_fog_per_depth_slice.shadrefl
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/volumetric_fog_propagation.shader
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/volumetric_fog_propagation.shadrefl
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/textures/FuckinAround_basecolor.ktx2
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/textures/FuckinAround_normal.ktx2
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/textures/FuckinAround_physdesc.ktx2

@@ -1064,9 +1064,28 @@
 
         - [ ] ~~use depth image to march thru space~~
             - this is incorrect
-    - [ ] make propagated 3d texture fog
+
+        - [x] create 3d texture
+            - did the propagated one too (since they're essentially ping pong buffers)
+        - [x] create compute shader
+            - D: just use half res depth buffer that's calculated from leftover slang shader (even though texture size is 1/12)
+            - maybe i need to make the propagation shader first so that it's easier to see the result??
+
+        - [ ] use the LUT color values instead of a debug value
+
+        - [ ] add in not contributing fog when the sample position is in a shadow
+
+    - [x] make propagated 3d texture fog
         - this is really simple, it just makes another 3d texture that propagates values down the depth
         - it's so that lookup of the fog values can just be grabbing the depth and doing a 3d index lookup
+        - i believe this one is written correctly
+
+    - [x] add propagated 3d fog texture into postprocessing
+        - i think this is all correct now, but need to check the slices
+    
+    - [ ] check the slices of 3d fog propagated texture
+        - im thinking the depth could be extremely biased towards the super crushed direction
+
     - [ ] ~~draw last slice of 3d texture as skybox (use ndc quad after everything else is drawn onto the hdr color buffer to draw the 3d texture)~~
         - this needs to be done a different way, if even wanted??
     - [ ] measure performance (idk how you would for the compute shader but at least measure on windows)
@@ -1131,6 +1150,9 @@
     - possibly switch to sdl3? or write custom windowing for macos. or just fork glfw?
     - it appears to work just fine on macos 27??
     - no it will stilll happen occasionally instead of all the time
+
+- [ ] add check that `maxDrawIndirectCount` is >=65535 (2^16-1) (that's the min for non-android gpus) ( NOTE: there are a couple compat/software vulkan drivers that have it set to 1, which is a no-go)
+    - it's in case during porting this is checked and caught. also, in case there's a weird error msg
 
 
 ## Ideas
