@@ -1071,9 +1071,14 @@
             - D: just use half res depth buffer that's calculated from leftover slang shader (even though texture size is 1/12)
             - maybe i need to make the propagation shader first so that it's easier to see the result??
 
-        - [ ] use the LUT color values instead of a debug value
+        - [x] use the LUT color values instead of a debug value
 
-        - [ ] add in not contributing fog when the sample position is in a shadow
+        - [ ] ~~fix the generated LUT not looking correct~~
+            - it could just be bc of not having all the luts calculated?
+            - leave it/give up for now
+
+        - [x] add in not contributing fog when the sample position is in a shadow
+            - it's subtle but once there is indoor/outdoor gi, exposure eyesight shifting, and tweaks/corrections to how the fog accumulates the atmospheric scattering, i think it will look great
 
     - [x] make propagated 3d texture fog
         - this is really simple, it just makes another 3d texture that propagates values down the depth
@@ -1083,7 +1088,7 @@
     - [x] add propagated 3d fog texture into postprocessing
         - i think this is all correct now, but need to check the slices
     
-    - [ ] check the slices of 3d fog propagated texture
+    - [x] check the slices of 3d fog propagated texture
         - im thinking the depth could be extremely biased towards the super crushed direction
 
     - [ ] ~~draw last slice of 3d texture as skybox (use ndc quad after everything else is drawn onto the hdr color buffer to draw the 3d texture)~~
