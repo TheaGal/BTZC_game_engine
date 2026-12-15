@@ -66,6 +66,19 @@ int main(int argc, char* argv[])
         "===-=-=-=-=-=-=-=-=-=-=-=-        BTZC  ENGINE        -=-=-=-=-=-=-=-=-=-=-=-===\n"
         "================================================================================\n");
 
+    // Gather settings.
+    struct Cmdline_arg_settings
+    {
+        bool is_editor_mode{ false };
+    } cmdline_arg_settings;
+
+    for (int i = 1; i < argc; i++)
+    {
+        std::string arg = argv[i];
+        if (arg == "--kaihatu")
+            cmdline_arg_settings.is_editor_mode = true;
+    }
+
     // Setup audio engine.
     BT::audio::initialize();
 
@@ -108,6 +121,7 @@ int main(int argc, char* argv[])
     TXP::Renderer main_renderer{
         entity_container.get_ecs_registry(),
         ui_state,
+        cmdline_arg_settings.is_editor_mode,
         k_application_title_str,
         BTZC_GAME_ENGINE_ASSET_TEXTURE_PATH,
         BTZC_GAME_ENGINE_ASSET_SHADER_PATH,

@@ -1101,6 +1101,21 @@
         - ofc the screen is still drawn to swapchain with this too
     > this is mostly to test performance on the steam deck
 
+    - you can add this to `.vscode/settings.json`:
+    ```json
+    "cmake.debugConfig": {
+        "args": ["--kaihatu"]
+    }
+    ```
+    - ok, looks like it renders at 4110x2560 ish (super-4k) bc of retina mode or smth when doing the fullscreen (or just copying straight to swapchain)
+
+    - [ ] run the following when starting up the game:
+        ```cpp
+        BT_TRACE("ENTER ORBIT CAM MODE");
+        camera.set_controlling_camera(0);
+        lock_cursor_fn(true);
+        ```
+
 - [ ] add additive anim and AFA
     - have AFA for additive anim, and it just plays the anim on top with AFA on top, and when the additive anim ends, the AFA ends too
         - even if state set or state changes, the additive anim stays (so attach it to the animator itself)
@@ -1175,6 +1190,8 @@
 - [ ] SOMEDAY: add afa checks, like how `can_receive_deathblow` must be 2 frames shorter than watch `evq_on_receive_deathblow`
 
 - [ ] SOMEDAY: get the animator unit tested so that regressions like the one i had to spend 4 days on dont happen again
+
+- [ ] SOMEDAY: revisit volumetric fog propagation, where transmittance-luma should be multiplied together and then luma-multiplied after the fact (since the simple addition doesn't quite look right??)
 
 - [ ] SOMEDAY: get picking and the selected entity wireframe model back in.
 

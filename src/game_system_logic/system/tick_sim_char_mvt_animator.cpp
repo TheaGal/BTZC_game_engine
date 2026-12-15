@@ -152,7 +152,8 @@ void BT::system::tick_sim_char_mvt_animator()
                 break;
 
             default:
-                throw std::runtime_error("Cannot have invalid input mvt state mode.");
+                date_deadline(2026, 12, 20);  // fix this so that it can have the exception thrown again!
+                // throw std::runtime_error("Cannot have invalid input mvt state mode.");
             }
 
             if (mvt_state.on_wall_jump)  // @TODO: maybe put in playchar only?
