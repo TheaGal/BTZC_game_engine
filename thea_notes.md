@@ -1109,12 +1109,15 @@
     ```
     - ok, looks like it renders at 4110x2560 ish (super-4k) bc of retina mode or smth when doing the fullscreen (or just copying straight to swapchain)
 
-    - [ ] run the following when starting up the game:
+    - [x] run the following when starting up the game:
         ```cpp
         BT_TRACE("ENTER ORBIT CAM MODE");
         camera.set_controlling_camera(0);
         lock_cursor_fn(true);
         ```
+
+    - [ ] print out the performance metrics
+        - do this once per frame?
 
 - [ ] add additive anim and AFA
     - have AFA for additive anim, and it just plays the anim on top with AFA on top, and when the additive anim ends, the AFA ends too

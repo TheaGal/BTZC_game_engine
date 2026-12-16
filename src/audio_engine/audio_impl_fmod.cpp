@@ -18,7 +18,14 @@ namespace
 
 void _error_check(FMOD_RESULT result, char const* file, int32_t line)
 {
-    if (result != FMOD_OK)
+    // @NOTE: ignore invalid handle bc it just means that an FMOD channel is finished playing, so it
+    //        got invalidated. will delete during next update, so no worries.
+    //
+    //        see reference: https://qa.fmod.com/t/manage-invalid-handle-channel-correctly/20277/2
+    //
+    //          -Thea 2026/12/15
+
+    if (result != FMOD_OK && result != FMOD_ERR_INVALID_HANDLE)
     {
         BT_ERRORF("FMOD :: %s:%d\n\t%s", file, line, FMOD_ErrorString(result));
         assert(false);
@@ -52,16 +59,19 @@ void BT::audio::impl::Audio_impl_FMOD::update()
 {
     // BT::date_deadline(2026, 11, 30);  // @THEA: the below did have errors!! but now the way that key value pairs are erased in the used channels are better... perhaps. will have to see if there's still an error by this date
     // @NOTE: 2026/11/29, there was an error. i think this needs something more robust or something? there def needs to be some kind of crash case
-    BT::date_deadline(2026, 12, 15);
+    // @NOTE: 2026/12/15, there was an error, but after looking it up, the invalid handle error is supposed to show up when a channel finishes playing a sound. so just delete if that happens and ignore for the time being. you shouldn't get anymore errors, but if you do by that deadline, then wtf idk what to do.
+    BT::date_deadline(2026, 12, 30);
 
     // Unload unused channels.
     std::vector<channel_key_t> stopped_channel_keys;
     for (auto it = m_alive_channels.begin(); it != m_alive_channels.end(); it++)
     {
         bool is_playing;
-        ERRCHECK(it->second.fmod_channel->isPlaying(&is_playing));
 
-        if (!is_playing)
+        FMOD_RESULT const result{ it->second.fmod_channel->isPlaying(&is_playing) };
+        ERRCHECK(result);
+
+        if (!is_playing || result == FMOD_ERR_INVALID_HANDLE)
         {
             stopped_channel_keys.emplace_back(it->first);
         }
