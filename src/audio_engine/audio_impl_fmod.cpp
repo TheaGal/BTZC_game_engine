@@ -190,22 +190,14 @@ BT::audio::channel_key_t BT::audio::impl::Audio_impl_FMOD::play_snd_paused(snd_k
 {
     FMOD::Channel* channel{ nullptr };
     ERRCHECK(m_system->playSound(m_loaded_snds.at(key), nullptr, true, &channel));
-    assert(channel != nullptr);  // @THEA: hopefully instead of the channel pointer pointing to
-                                 // <invalid address> in later errors this will catch it?
 
     assert(m_alive_channels.bucket_count() == k_max_channels);
     if (m_alive_channels.size() == m_alive_channels.bucket_count())
         throw std::runtime_error("Going to emplace another channel when they're already at max!!!");
 
-    auto channel_key{ m_next_key++ };
-    static size_t s_debug_num_active_chan_emplaces{ 0 };  // @DEBUG
+    auto const channel_key{ m_next_key++ };
     m_alive_channels.emplace(channel_key,
                              Alive_channel{ .using_snd_key = key, .fmod_channel = channel });
-
-    s_debug_num_active_chan_emplaces++;  // @DEBUG
-    if (s_debug_num_active_chan_emplaces >= k_max_channels - 10)  // @DEBUG
-        BT_WARNF("it's getting close maybe?? s_debug_num_active_chan_emplaces: %zu",
-                 s_debug_num_active_chan_emplaces);
 
     return channel_key;
 }
