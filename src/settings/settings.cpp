@@ -65,13 +65,14 @@ vec3s toml_to_vec3(toml::node_view<toml::node const> const& view, vec3s const& d
 /// Converts TOML file contents to app settings, only changing values that exist in the file.
 void toml_to_app_settings(toml::table const& toml_tbl, App_settings& app_settings)
 {
-    app_settings.renderer_settings.monitor_idx     = toml_tbl["renderer_settings"]["monitor_idx"].value_or(app_settings.renderer_settings.monitor_idx);
-    app_settings.renderer_settings.windowed_width  = toml_tbl["renderer_settings"]["windowed_width"].value_or(app_settings.renderer_settings.windowed_width);
-    app_settings.renderer_settings.windowed_height = toml_tbl["renderer_settings"]["windowed_height"].value_or(app_settings.renderer_settings.windowed_height);
-    app_settings.renderer_settings.is_vsync_on     = toml_tbl["renderer_settings"]["is_vsync_on"].value_or(app_settings.renderer_settings.is_vsync_on);
-    app_settings.renderer_settings.is_resizable    = toml_tbl["renderer_settings"]["is_resizable"].value_or(app_settings.renderer_settings.is_resizable);
-    app_settings.renderer_settings.has_border      = toml_tbl["renderer_settings"]["has_border"].value_or(app_settings.renderer_settings.has_border);
-    app_settings.renderer_settings.is_fullscreen   = toml_tbl["renderer_settings"]["is_fullscreen"].value_or(app_settings.renderer_settings.is_fullscreen);
+    app_settings.renderer_settings.monitor_idx              = toml_tbl["renderer_settings"]["monitor_idx"].value_or(app_settings.renderer_settings.monitor_idx);
+    app_settings.renderer_settings.windowed_width           = toml_tbl["renderer_settings"]["windowed_width"].value_or(app_settings.renderer_settings.windowed_width);
+    app_settings.renderer_settings.windowed_height          = toml_tbl["renderer_settings"]["windowed_height"].value_or(app_settings.renderer_settings.windowed_height);
+    app_settings.renderer_settings.is_vsync_on              = toml_tbl["renderer_settings"]["is_vsync_on"].value_or(app_settings.renderer_settings.is_vsync_on);
+    app_settings.renderer_settings.is_resizable             = toml_tbl["renderer_settings"]["is_resizable"].value_or(app_settings.renderer_settings.is_resizable);
+    app_settings.renderer_settings.has_border               = toml_tbl["renderer_settings"]["has_border"].value_or(app_settings.renderer_settings.has_border);
+    app_settings.renderer_settings.is_fullscreen            = toml_tbl["renderer_settings"]["is_fullscreen"].value_or(app_settings.renderer_settings.is_fullscreen);
+    app_settings.renderer_settings.show_performance_monitor = toml_tbl["renderer_settings"]["show_performance_monitor"].value_or(app_settings.renderer_settings.show_performance_monitor);
 
     app_settings.renderer_settings.open_scene_view_ids.clear();
     for (auto const& elem : *toml_tbl["renderer_settings"]["open_scene_view_ids"].as_array())
@@ -135,6 +136,7 @@ toml::table app_settings_to_toml(App_settings& app_settings)
                 { "is_resizable", app_settings.renderer_settings.is_resizable },
                 { "has_border", app_settings.renderer_settings.has_border },
                 { "is_fullscreen", app_settings.renderer_settings.is_fullscreen },
+                { "show_performance_monitor", app_settings.renderer_settings.show_performance_monitor },
                 { "open_scene_view_ids", open_scene_view_ids_arr },
                 {
                     "main_viewport_cam_orient",

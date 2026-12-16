@@ -39,11 +39,14 @@ void BT::system::update_camera_billboards()
                                            .get_main_camera()
                                            .get_calculated_camera_matrices();
 
-            mat4 cam_view;
-            glm_mat4_copy(const_cast<vec4*>(cam_matrices.front().view), cam_view);
-            glm_mat4_inv(cam_view, cam_view);
+            if (!cam_matrices.empty())
+            {
+                mat4 cam_view;
+                glm_mat4_copy(const_cast<vec4*>(cam_matrices.front().view), cam_view);
+                glm_mat4_inv(cam_view, cam_view);
 
-            glm_mat4_quat(cam_view, cam_view_inv_rot.raw);
+                glm_mat4_quat(cam_view, cam_view_inv_rot.raw);
+            }
         }
 
         // @THEA: this would make this have to wait a cycle before it updates... hmmm which is not ideal. idk, maybe i'll have to rethink how write-render transforms happens or smth!!! idk..

@@ -1095,7 +1095,7 @@
         - this needs to be done a different way, if even wanted??
     - [ ] measure performance (idk how you would for the compute shader but at least measure on windows)
 
-- [ ] require "--kaihatu" flag to open the application w the editor.
+- [x] require "--kaihatu" flag to open the application w the editor.
     - have application draw ldr image to swapchain instead of imgui if no "--kaihatu" flag
     - include imgui performance metrics in the corner with "--perf-metrics" flag (only available if no "--kaihatu")
         - ofc the screen is still drawn to swapchain with this too
@@ -1116,8 +1116,12 @@
         lock_cursor_fn(true);
         ```
 
-    - [ ] print out the performance metrics
-        - do this once per frame?
+    - [x] print out the performance metrics
+        - do this once per second?
+        - or have debug printf?
+        - or include imgui?
+        - answer: use imgui
+    - [x] position it so that it's in the top right
 
 - [ ] add additive anim and AFA
     - have AFA for additive anim, and it just plays the anim on top with AFA on top, and when the additive anim ends, the AFA ends too
