@@ -1123,6 +1123,12 @@
         - answer: use imgui
     - [x] position it so that it's in the top right
 
+- [x] DEADLINE: make there be an on-create and on-destroy events
+    - on-create seems easy, like add a component that then gets processed in an on-create system
+    - on-destroy ig could just be marked with the same thing, but doesn't get to do that right before getting destroyed?
+        - but it does get the luxury of having all the components be already made
+    - VERDICT: only make on-create. there's no reason to make on-destroy, and if there were then maybe it will be necessary eventually
+
 - [ ] add additive anim and AFA
     - have AFA for additive anim, and it just plays the anim on top with AFA on top, and when the additive anim ends, the AFA ends too
         - even if state set or state changes, the additive anim stays (so attach it to the animator itself)

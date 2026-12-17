@@ -417,7 +417,7 @@ int main(int argc, char* argv[])
             // Audio tick.
             {
                 // @TODO: make this thread safe.
-                BT::date_deadline(2026, 12, 17);
+                BT::date_deadline(2026, 12, 25);
 
                 vec3 cam_position;
                 vec3 cam_forward;
@@ -453,6 +453,9 @@ int main(int argc, char* argv[])
         // Render loop.
         {
             FrameMarkStart("RENDER LOOP");
+
+            // Make these loops separate threads (https://discord.com/channels/1563075165473083402/1582965692892839996)
+            BT::date_deadline(2026, 12, 25);
 
             main_physics_engine.calc_interpolation_alpha();
 

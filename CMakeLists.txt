@@ -251,6 +251,7 @@ set(MAIN_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/game_interrupt_event_queue.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/game_interrupt_event_queue.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/health_stats.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/lifetime.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/perilous_signal_receiver.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/physics_object_settings.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/physics_object_settings.h
@@ -290,6 +291,8 @@ set(MAIN_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_character_has_died.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_finish_deathblow.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_finish_deathblow.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_newly_created_entities.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_newly_created_entities.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_physics_object_lifetime.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_physics_object_lifetime.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_receive_attack_events.cpp

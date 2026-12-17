@@ -4,8 +4,10 @@
 #include "btuuid.h"
 #include "entt/entity/fwd.hpp"
 #include "game_system_logic/component/component_registry.h"
+#include "game_system_logic/component/lifetime.h"
 #include "game_system_logic/component/transform.h"
 #include "game_system_logic/entity_container.h"
+#include "game_system_logic/system/process_newly_created_entities.h"
 #include "scene_serialization.h"
 #include "service_finder/service_finder.h"
 #include "timer/timer.h"
@@ -239,12 +241,22 @@ void BT::world::Scene_loader::process_scene_loading_requests()
     for (auto& scene_name : m_load_scene_requests)
     {
         auto created_entity_list{ internal_load_scene(entity_container, scene_name) };
+
+        for (auto ent_uuid : created_entity_list)
+        {
+            entity_container.get_ecs_registry().emplace<component::Newly_created_tag>(
+                entity_container.find_entity(ent_uuid));
+        }
+
         m_loaded_scenes.emplace(scene_name, std::move(created_entity_list));
     }
     m_load_scene_requests.clear();
 
     if (check_integrity_after)
+    {
         check_loaded_scenes_integrity(entity_container);
+        system::process_newly_created_entities();
+    }
 
     // @TEMP: @THEA: Just makinig sure that only one scene can be loaded in at a time.
     assert(m_loaded_scenes.size() == 0 || m_loaded_scenes.size() == 1);
