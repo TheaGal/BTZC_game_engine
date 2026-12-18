@@ -1129,6 +1129,16 @@
         - but it does get the luxury of having all the components be already made
     - VERDICT: only make on-create. there's no reason to make on-destroy, and if there were then maybe it will be necessary eventually
 
+- [ ] make art diorama for train station
+    > see here: https://discord.com/channels/1563075165473083402/1581876919844995193
+    - [x] door single
+    - [x] metal fence (a little under door height?)
+    - [x] guardrail fence (1m?)
+    - [x] 4 seat bench
+    - [ ] trash bin
+    - [x] concrete base (looks like a keycap) (holds up lamp posts and support beams for the buildings)
+    - [ ] lamp post
+
 - [ ] add additive anim and AFA
     - have AFA for additive anim, and it just plays the anim on top with AFA on top, and when the additive anim ends, the AFA ends too
         - even if state set or state changes, the additive anim stays (so attach it to the animator itself)
