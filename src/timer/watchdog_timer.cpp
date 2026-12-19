@@ -32,7 +32,7 @@ void watchdog_thread_fn(BT::Watchdog_timer& watchdog)
 
 
 BT::Watchdog_timer::Watchdog_timer()
-    : m_pet_time{ std::chrono::high_resolution_clock::now() }
+    : m_pet_time{ std::chrono::steady_clock::now() }
     , m_timeout_time{ 5 * 60000ms }
     , m_watchdog_thread(watchdog_thread_fn, std::ref(*this))
 {
@@ -46,10 +46,10 @@ BT::Watchdog_timer::~Watchdog_timer()
 
 void BT::Watchdog_timer::pet()
 {
-    m_pet_time.store(std::chrono::high_resolution_clock::now());
+    m_pet_time.store(std::chrono::steady_clock::now());
 }
 
 bool BT::Watchdog_timer::is_timed_out()
 {
-    return (std::chrono::high_resolution_clock::now() - m_pet_time.load() > m_timeout_time);
+    return (std::chrono::steady_clock::now() - m_pet_time.load() > m_timeout_time);
 }
