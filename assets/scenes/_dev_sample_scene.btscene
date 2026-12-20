@@ -1031,6 +1031,46 @@
             ]
         },
         {
+            "entity_uuid": "9d94cf58-57e8-4d90-b922-44a67310625b",
+            "components": [
+                {
+                    "type_name": "TXP::component::Entity_metadata",
+                    "members_j": {
+                        "name": "Building props test",
+                        "uuid": "9d94cf58-57e8-4d90-b922-44a67310625b"
+                    }
+                },
+                {
+                    "type_name": "component::Transform",
+                    "members_j": {
+                        "position": {
+                            "x": 12.0,
+                            "y": 0.0,
+                            "z": -30.0
+                        },
+                        "rotation": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0,
+                            "w": 1.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        }
+                    }
+                },
+                {
+                    "type_name": "TXP::component::Render_object_config",
+                    "members_j": {
+                        "render_layer": 3,
+                        "model_name": "building_modular_kit"
+                    }
+                }
+            ]
+        },
+        {
             "entity_uuid": "2ad6645e-8890-44ac-b5cf-b92d5b39648d",
             "components": [
                 {

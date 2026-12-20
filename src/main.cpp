@@ -241,6 +241,7 @@ int main(int argc, char* argv[])
     main_renderer.add_model("floor_compass", ".glb", false, false);
     main_renderer.add_model("rails", ".wobj", false, false);
     main_renderer.add_model("FuckinAround", ".glb", false, false);
+    main_renderer.add_model("building_modular_kit", ".glb", false, false);
 
     main_renderer.build();
 
