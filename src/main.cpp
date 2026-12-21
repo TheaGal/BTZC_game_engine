@@ -66,6 +66,19 @@ int main(int argc, char* argv[])
         "===-=-=-=-=-=-=-=-=-=-=-=-        BTZC  ENGINE        -=-=-=-=-=-=-=-=-=-=-=-===\n"
         "================================================================================\n");
 
+    // Gather settings.
+    struct Cmdline_arg_settings
+    {
+        bool is_editor_mode{ false };
+    } cmdline_arg_settings;
+
+    for (int i = 1; i < argc; i++)
+    {
+        std::string arg = argv[i];
+        if (arg == "--kaihatu")
+            cmdline_arg_settings.is_editor_mode = true;
+    }
+
     // Setup audio engine.
     BT::audio::initialize();
 
@@ -108,6 +121,7 @@ int main(int argc, char* argv[])
     TXP::Renderer main_renderer{
         entity_container.get_ecs_registry(),
         ui_state,
+        cmdline_arg_settings.is_editor_mode,
         k_application_title_str,
         BTZC_GAME_ENGINE_ASSET_TEXTURE_PATH,
         BTZC_GAME_ENGINE_ASSET_SHADER_PATH,
@@ -227,6 +241,7 @@ int main(int argc, char* argv[])
     main_renderer.add_model("floor_compass", ".glb", false, false);
     main_renderer.add_model("rails", ".wobj", false, false);
     main_renderer.add_model("FuckinAround", ".glb", false, false);
+    main_renderer.add_model("building_modular_kit", ".glb", false, false);
 
     main_renderer.build();
 
@@ -403,7 +418,7 @@ int main(int argc, char* argv[])
             // Audio tick.
             {
                 // @TODO: make this thread safe.
-                BT::date_deadline(2026, 12, 17);
+                BT::date_deadline(2026, 12, 25);
 
                 vec3 cam_position;
                 vec3 cam_forward;
@@ -439,6 +454,9 @@ int main(int argc, char* argv[])
         // Render loop.
         {
             FrameMarkStart("RENDER LOOP");
+
+            // Make these loops separate threads (https://discord.com/channels/1563075165473083402/1582965692892839996)
+            BT::date_deadline(2026, 12, 25);
 
             main_physics_engine.calc_interpolation_alpha();
 

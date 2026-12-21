@@ -12,8 +12,8 @@ using std::jthread;
 namespace BT
 {
 
-using high_res_time_t = std::chrono::high_resolution_clock::time_point;
-using high_res_duration_t = std::chrono::high_resolution_clock::duration;
+using high_res_time_t = std::chrono::steady_clock::time_point;
+using high_res_duration_t = std::chrono::steady_clock::duration;
 
 class Watchdog_timer
 {

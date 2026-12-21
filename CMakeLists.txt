@@ -134,6 +134,7 @@ set(ASSET_DIR_FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/models/Leever.glb
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/models/SlimeGirl.glb
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/models/box_0.5_2.mtl
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/models/building_modular_kit.glb
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/models/cylinder_0.5_2.mtl
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/models/floor_compass.glb
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/models/material_viewer_ball.glb
@@ -157,6 +158,8 @@ set(ASSET_DIR_FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/__debug_color_grad_line.shadrefl
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/__debug_color_wireframe.shader
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/__debug_color_wireframe.shadrefl
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/atmospheric_scattering.shader
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/atmospheric_scattering.shadrefl
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/basic_diffuse.shader
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/basic_diffuse.shadrefl
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/clouds.shader
@@ -175,6 +178,10 @@ set(ASSET_DIR_FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/skinned_model.shadrefl
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/sprite.shader
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/sprite.shadrefl
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/volumetric_fog_per_depth_slice.shader
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/volumetric_fog_per_depth_slice.shadrefl
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/volumetric_fog_propagation.shader
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/shaders/volumetric_fog_propagation.shadrefl
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/textures/FuckinAround_basecolor.ktx2
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/textures/FuckinAround_normal.ktx2
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/textures/FuckinAround_physdesc.ktx2
@@ -245,6 +252,7 @@ set(MAIN_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/game_interrupt_event_queue.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/game_interrupt_event_queue.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/health_stats.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/lifetime.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/perilous_signal_receiver.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/physics_object_settings.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/component/physics_object_settings.h
@@ -284,6 +292,8 @@ set(MAIN_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_character_has_died.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_finish_deathblow.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_finish_deathblow.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_newly_created_entities.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_newly_created_entities.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_physics_object_lifetime.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_physics_object_lifetime.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/game_system_logic/system/process_receive_attack_events.cpp

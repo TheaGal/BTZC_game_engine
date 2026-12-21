@@ -13,6 +13,7 @@
 #include "follow_camera.h"
 #include "game_system_logic/component/billboard_to_camera.h"
 #include "game_system_logic/component/game_interrupt_event_queue.h"
+#include "game_system_logic/component/lifetime.h"
 #include "game_system_logic/component/perilous_signal_receiver.h"
 #include "game_system_logic/component/rail_line.h"
 #include "game_system_logic/entity_container.h"
@@ -105,6 +106,7 @@ void BT::component::register_all_components()
     //----------------                Component typename                                           ImGui edit func
  // REGISTER_COMPONENT__YES_SERIALIZE(component::Some_sample_component,                            edit::imgui_edit__sample);
     REGISTER_COMPONENT__YES_SERIALIZE(TXP::component::Entity_metadata,                             edit::imgui_edit__entity_metadata);
+    REGISTER_COMPONENT___NO_SERIALIZE(component::Newly_created_tag,                                edit::imgui_edit__sample);
     REGISTER_COMPONENT__YES_SERIALIZE(component::Transform,                                        edit::imgui_edit__transform);
     REGISTER_COMPONENT__YES_SERIALIZE(component::Transform_hierarchy,                              edit::imgui_edit__transform_hierarchy);
     REGISTER_COMPONENT___NO_SERIALIZE(component::Transform_changed,                                edit::imgui_edit__transform_changed);

@@ -119,12 +119,7 @@ void BT::system::cpu_character_world_space_input(float_t const delta_time)
                  cpu_enemy_awareness,
                  char_ws_input,
                  char_mvt_anim_state] : view.each())
-    {   // Reset mvt inputs.
-        auto& mvt_mode{ char_mvt_anim_state.input_mvt_state.mode };
-        using mvt_mode_t = component::Character_mvt_animated_state::Input_mvt_state::Mode;
-        if (mvt_mode == mvt_mode_t::MODE_INVALID)
-            mvt_mode = mvt_mode_t::MODE_CPU_CHAR;
-
+    {
         // Get AFA data.
         bool _;
         bool do_attack_by_request{ false };

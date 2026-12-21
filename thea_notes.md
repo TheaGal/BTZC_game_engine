@@ -944,22 +944,229 @@
 - [ ] make 3d texture for atmospheric scattering (128x32x32) (ref: https://simoncoenen.com/images/blog/010_doom_eternal_study/image15.png)
     - have amortization over 32 frames (on frame 1 update the directional light direction and camera position)
         - should this be blended from prev next?
+            - REPLY: nah
         - should camera position be quantized?
-    - [ ] include this 3d texture into fog
-    - [ ] draw last slice of 3d texture as skybox (use ndc quad after everything else is drawn onto the hdr color buffer to draw the 3d texture)
+            - REPLY: im thinking that having set camera positions depending on the area (can just be just above the planet radius or if there's a space area have that) will be the way to go for "quantization"
+                - but if a dynamic camera is great, then let's do that instead!
+    - [x] generate atmospheric scattering 3d texture
+    - [x] make debug view
+        - [x] rename blit to copy in everywhere for the copy func
+    - [ ] include this 3d texture into fog (not amortized!!)
+        - 160x90x64 texture. should z be logarithmic? it could be a little hard to do a lookup on if so
+            - or rly easy bc it's designed to be logarithmic??
+            - either way, we do want more detail closer up (especially since the shadows will be higher quality)
+            - it would be cool to have terrain shadows and then include them in this fog thing
+        - [x] REFACTOR: make new system for managing image lifetimes
+            - have an `Extent` type that either can be a multiplier (based off render viewport size * a multiplier) or a static size
+                - if a multiplier, then have it watch a render view idx
+            - if an image is a multiplier size, then automatically destroy and recreate when a resize happens
+            - or if the render view gets destroyed, also destroy the images that use that render view
+            - Q: should descriptors get automatically recreated when this happens too?
+                - image views would automatically be recreated hmmm
+                - ok so now that there's a simple interface, now i gotta think about the descriptors and the `ImGui_ImplVulkan_Add/RemoveTexture()` func calls
+                - A: for now, i think these should be left alone but in the future another refactor pass should focus on how to handle descriptor recreation
+            - [x] make interface for creating image that relies on render view extent times a multiplier
+                - maybe replace this with the VkExtent2D/3D?
+                - since a render view extent would be something like (1920, 1080, 1), then to make a half res 3d texture with 8 depth, it would be something like:
+                    ```cpp
+                    Extent3D{
+                        .width = 0.5,
+                        .height = 0.5,
+                        .depth = 8,
+                        .relative_to_render_view_size = true,
+                    };
+                    ```
+            - [x] rename `get_evaluated_extent()` to `get_extent()`, and then rename `get_extent()` the original to `get_input_extent()` or something
+            - [x] remove commented out code (esp. `XXX_image.teardown()`)
+            - NOTE: confirmed `set_render_view_sizes()` happens before any `create_image()`!!!
+            - [x] rename `initialize_image()` to `setup_image()` so it corresponds to `teardown_image()`
+            - Q: so how do we get the references be not broken? (bc it turns out we can't hand out the whole object, we gotta hand out references)
+                - `s_created_images` cannot be reallocated, but we could allocate a new page of memory?
+                - using `std::list`. how bad is memory fragmentation tho? we could page these
+                    - it really isn't that bad. most images are allocated one afte the other (offset 192), and a couple (probably clouds and others that are allocated in the shader file) were really off
+                    - it would be good to allocate them all together... oh wait, not necessary actually, bc they are only iterated over when recreating the swapchain or tearing down.
+                    - so is there a way to insert the std::list node at a specific spot??
+                    - well no that would be weird and memory dangerous to have even more memory management than the os
+                    - just keep using the profiler... if theres a problem fix it then
+        - [x] REFACTOR: make new system for easily creating shaders
+            - inheritence? different versions for compute vs gfx?
+            - how are resources going to be passed back and forth?
+                - i was hoping for renderer.cpp to be able to hold onto handles of different things that could just be a void pointer, but at least it feels like giving resources
+                - then they could get properly transitioned from beginning to end of frame
+            - should we just try to do as much of an abstraction as possible? like closer to bare metal
+            - how should pipeline and descriptor set creation be streamlined?
+            - add hot swapped pipelines??
+            - [ ] ~~extract push constants from shader reflection~~  im too lazy to
+                - if push constants in any other stage than vertex/compute, then throw exception
+                - mmmm the most important part is creating the `VkPushConstantRange` so shader creation is streamlined.
+                - but a template could at least confirm that the reflection push constants and cpu side struct for push constants are the same size
+                    - do this
+            - [ ] ~~for graphics shader, give an `Allocated_image` as something to extract format from~~  not needed since just needed the format
+                - i was thinking using it to extract dimensions too but that isn't necessary bc of the dynamic state.
+                - honestly just passing in the vkformat is enough for this; no need to pass in `Allocated_image`
+            - [x] make a default pipeline and pipeline layout setup scheme, and shaders that deviate can edit a copy of that struct to make their special pipelines
+                - one version for gfx
+                - one version for compute?? (would that even be possible??)
+                - pipeline differences:
+                    - sprite:
+                        - diff push consts
+                        - only all_textures desc set
+                        - diff vertex binding
+                        - diff color attachment format
+                        - remove depth check
+                        - add blend attachment
+                    - directional_light_shadow:
+                        - diff push consts
+                        - no desc sets (@TODO: remove the unused desc sets)
+                        - diff color attachment format
+                        - enable depth clamp
+                    - debug_color_wireframe:
+                        - diff push consts
+                        - no desc sets
+                        - add blend attachment
+                        - specify polygon mode fill (but this is also default behavior too)
+                    - debug_color_grad_line:
+                        - diff push consts
+                        - no desc sets
+                        - diff vertex binding
+                        - line topology
+                        - disable backface culling (not necessary since already line primitive)
+                    - basic_diffuse:
+                        - diff push consts
+                        - no desc sets
+
+                > it feels like the only things that really need changing are push consts, which desc sets are included, vertex binding, and image formats. other things can be edited after the fact?
+                > also, the images don't need to be provided, just the formats (depth format, hdr rgba format, hdr r format, sdr rgba format are the 4 types it seems like)
+
+                - so here's the interface:
+                ```cpp
+                // Like shader_pbr.
+                Pipeline_config my_pipeline =
+                    Shader::make_pipeline_config(sizeof(My_custom_push_consts),
+                        { g.shadow_atlas_texture_descriptor_layout,
+                          g.all_textures_descriptor_layout },
+                        Shader::default_vertex_description(),
+                        FORMAT_HDR_RGBA,
+                        FORMAT_DEPTH,
+                        {
+                            // optional settings here (default is always false!!!!)
+                            .enable_blending = true,
+                            .disable_depth_test = true,
+                            .disable_depth_write = true,
+                            .enable_depth_clamp = true,
+                        });
+                ```
+            
+            - [x] do this again but for compute shaders
+                - pipeline differences: mmm they were all pretty much the same
+
+            > in the future, i think having the compute shaders especially handle the dispatch, descriptor sets, and binding all in one func would be great. graphics pipelines would be way more complex tho!
+
+        - [ ] ~~use depth image to march thru space~~
+            - this is incorrect
+
+        - [x] create 3d texture
+            - did the propagated one too (since they're essentially ping pong buffers)
+        - [x] create compute shader
+            - D: just use half res depth buffer that's calculated from leftover slang shader (even though texture size is 1/12)
+            - maybe i need to make the propagation shader first so that it's easier to see the result??
+
+        - [x] use the LUT color values instead of a debug value
+
+        - [ ] ~~fix the generated LUT not looking correct~~
+            - it could just be bc of not having all the luts calculated?
+            - leave it/give up for now
+
+        - [x] add in not contributing fog when the sample position is in a shadow
+            - it's subtle but once there is indoor/outdoor gi, exposure eyesight shifting, and tweaks/corrections to how the fog accumulates the atmospheric scattering, i think it will look great
+
+    - [x] make propagated 3d texture fog
+        - this is really simple, it just makes another 3d texture that propagates values down the depth
+        - it's so that lookup of the fog values can just be grabbing the depth and doing a 3d index lookup
+        - i believe this one is written correctly
+
+    - [x] add propagated 3d fog texture into postprocessing
+        - i think this is all correct now, but need to check the slices
+    
+    - [x] check the slices of 3d fog propagated texture
+        - im thinking the depth could be extremely biased towards the super crushed direction
+
+    - [ ] ~~draw last slice of 3d texture as skybox (use ndc quad after everything else is drawn onto the hdr color buffer to draw the 3d texture)~~
+        - this needs to be done a different way, if even wanted??
     - [ ] measure performance (idk how you would for the compute shader but at least measure on windows)
 
-- [ ] require "--kaihatu" flag to open the application w the editor.
+- [x] require "--kaihatu" flag to open the application w the editor.
     - have application draw ldr image to swapchain instead of imgui if no "--kaihatu" flag
     - include imgui performance metrics in the corner with "--perf-metrics" flag (only available if no "--kaihatu")
         - ofc the screen is still drawn to swapchain with this too
     > this is mostly to test performance on the steam deck
+
+    - you can add this to `.vscode/settings.json`:
+    ```json
+    "cmake.debugConfig": {
+        "args": ["--kaihatu"]
+    }
+    ```
+    - ok, looks like it renders at 4110x2560 ish (super-4k) bc of retina mode or smth when doing the fullscreen (or just copying straight to swapchain)
+
+    - [x] run the following when starting up the game:
+        ```cpp
+        BT_TRACE("ENTER ORBIT CAM MODE");
+        camera.set_controlling_camera(0);
+        lock_cursor_fn(true);
+        ```
+
+    - [x] print out the performance metrics
+        - do this once per second?
+        - or have debug printf?
+        - or include imgui?
+        - answer: use imgui
+    - [x] position it so that it's in the top right
+
+- [x] DEADLINE: make there be an on-create and on-destroy events
+    - on-create seems easy, like add a component that then gets processed in an on-create system
+    - on-destroy ig could just be marked with the same thing, but doesn't get to do that right before getting destroyed?
+        - but it does get the luxury of having all the components be already made
+    - VERDICT: only make on-create. there's no reason to make on-destroy, and if there were then maybe it will be necessary eventually
+
+- [x] make art diorama for train station
+    > see here: https://discord.com/channels/1563075165473083402/1581876919844995193
+    - [x] door single
+    - [x] metal fence (a little under door height?)
+    - [x] guardrail fence (1m?)
+    - [x] 4 seat bench
+    - [x] trash bin
+    - [x] concrete base (looks like a keycap) (holds up lamp posts and support beams for the buildings)
+    - [x] lamp post
+
+
+- [ ] create editor grids
+    - [ ] make the option to have 0 timeout debug lines (so they delete every simulation loop tick)
+        - would need to have a double buffer and then switch when done emplacing debug lines
+        - and then there would need to be a deletion event at the start of the simulation loop
+    - [ ] allow for grids to have a bend over time (just worry about Y axis rotation)
+        - at the center of the grid will have a blue line instead of a gray line and that is supposed to represent the uniform line, where the length between cells is exactly 1m
+        - so at that line would be the best place to have a fence or something that will be going along the line
+- [ ] create prefab system
+    - create entity that has certain properties and then it can get created as a kind of "preset"
+    - ig it should just be named as "entity presets"
+- [ ] object placement
+    - [ ] using the grid, can press wasd + qe to move objects around and r to rotate objects in the y axis 45 degrees
+    - [ ] create an array modifier with grid unit offsets and a count so that repeated objects can get created this way instead of having to individually place objects
+- [ ] implement scene saving
+
+- [ ] DESIGN: using what you learned about the station diorama, figure out what areas you want
+    - [ ] make list of environments
+    - [ ] decide whether deferred rendering or forward
+        - it's probably gonna be deferred tbh
 
 - [ ] add additive anim and AFA
     - have AFA for additive anim, and it just plays the anim on top with AFA on top, and when the additive anim ends, the AFA ends too
         - even if state set or state changes, the additive anim stays (so attach it to the animator itself)
     - if another additive anim comes in, it will immediately play, interrupting the currently playing additive anim (so if hp/posture changes happen have it be the first frame of the AFA)
     - to attach an additive anim, use `"watch_event_queue"` AFA func to watch an event queue, and then check the "additive animation" checkbox (when it's made) to additively add it
+    - THOUGHT: track the last recorded hit from a hurtcapsule and use it so that the same hit wont happen twice
+        - mmm but a spin attack would be nice. then, have a var override flag where allowing new additive anims is not allowed and during that region is the timing before another hurt will be registered
 
 - [ ] make camera rig for deathblow anim and posture break
     - see https://discord.com/channels/1563075165473083402/1573471576991469759
@@ -1010,6 +1217,9 @@
     - it appears to work just fine on macos 27??
     - no it will stilll happen occasionally instead of all the time
 
+- [ ] add check that `maxDrawIndirectCount` is >=65535 (2^16-1) (that's the min for non-android gpus) ( NOTE: there are a couple compat/software vulkan drivers that have it set to 1, which is a no-go)
+    - it's in case during porting this is checked and caught. also, in case there's a weird error msg
+
 
 ## Ideas
 
@@ -1019,6 +1229,12 @@
 
 ## SOMEDAY
 
+- [ ] SOMEDAY: decouple the render and simulation loops and multithread it.
+    - ensure simulation loop runs at 60hz always (use precise wait and implement precise thread sleep)
+    - run render thread (at least windowing specific stuff)
+
+- [ ] SOMEDAY: track down all memory `new`/`delete` allocations in the render loop and eliminate them
+
 - [ ] SOMEDAY: move actual movement to after afa regions are processed to remove one-tick lag from certain things (like jump_up reeve, or just reeves in general i think)
     - well, it looks like it's not just reeves, it's just random stuff. ig the is_grounded event put in the event queue, but that's not quite this issue being pointed out.
     - well, just do an investigation at the very least.
@@ -1026,6 +1242,8 @@
 - [ ] SOMEDAY: add afa checks, like how `can_receive_deathblow` must be 2 frames shorter than watch `evq_on_receive_deathblow`
 
 - [ ] SOMEDAY: get the animator unit tested so that regressions like the one i had to spend 4 days on dont happen again
+
+- [ ] SOMEDAY: revisit volumetric fog propagation, where transmittance-luma should be multiplied together and then luma-multiplied after the fact (since the simple addition doesn't quite look right??)
 
 - [ ] SOMEDAY: get picking and the selected entity wireframe model back in.
 
@@ -1073,3 +1291,11 @@
 - [x] vignette
 - exposure targeting depending on what you're looking at.
 - [x] tonemapping
+
+- indoor/outdoor
+    > i liked how OoT remake did their indoor/outdoor stuff, so this is moreso based off observations from the game
+    - have movable entities (e.g. playchar, a pot they're carrying, etc) have a regular shadow outdoors, but when the camera goes indoors, change to an indoor drop shadow
+    - something like a lamp swinging or something will have a dynamic shadow, and certain things will be a part of that
+        - it would be great if point lights and spot lights didn't intersect bc then dynamic objects could just have one shadow at a time
+        - or it could just have a best fit shadow?
+    > how the heck do you even design an art direction??? do you just have simple models and draw over them??

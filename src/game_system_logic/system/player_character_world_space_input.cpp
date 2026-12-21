@@ -71,7 +71,8 @@ void BT::system::player_character_world_space_input()
     auto& entity_container{ service_finder::find_service<Entity_container>() };
     auto& reg{ entity_container.get_ecs_registry() };
     auto view{ reg.view<component::Player_character const,
-                        component::Character_world_space_input>() };
+                        component::Character_world_space_input,
+                        component::Character_mvt_animated_state>() };
 
     // @TEMP: @UNSURE: Only support one player character and fail if not the first.
     bool is_first{ true };
@@ -80,19 +81,11 @@ void BT::system::player_character_world_space_input()
     {
         assert(is_first);
 
-        // Set input mvt state mode.
-        auto* char_mvt_anim_state{ reg.try_get<component::Character_mvt_animated_state>(entity) };
-
-        if (char_mvt_anim_state)
-        {
-            auto& mvt_mode{ char_mvt_anim_state->input_mvt_state.mode };
-            using mvt_mode_t = component::Character_mvt_animated_state::Input_mvt_state::Mode;
-            if (mvt_mode == mvt_mode_t::MODE_INVALID)
-                mvt_mode = mvt_mode_t::MODE_PLAYER_CHAR;
-        }
-
         // Get writing handle for world-space input.
         auto& char_ws_input{ view.get<component::Character_world_space_input>(entity) };
+
+        // Get input mvt state mode handle.
+        auto& char_mvt_anim_state{ reg.get<component::Character_mvt_animated_state>(entity) };
 
         // Get input for player character, transformed into camera view direction.
         auto const& input_handler{ service_finder::find_service<TXP::Input::Input_handler>() };
@@ -124,11 +117,11 @@ void BT::system::player_character_world_space_input()
                  input_handler.get_keyboard_key_state(BT_KEY_J).pressed)
             };
 
-            char_mvt_anim_state->input_mvt_state.on_attack_press =
-                (attack_pressed && !char_mvt_anim_state->state.prev_attack_pressed);
-            char_mvt_anim_state->input_mvt_state.is_attack_released = !attack_pressed;
+            char_mvt_anim_state.input_mvt_state.on_attack_press =
+                (attack_pressed && !char_mvt_anim_state.state.prev_attack_pressed);
+            char_mvt_anim_state.input_mvt_state.is_attack_released = !attack_pressed;
 
-            char_mvt_anim_state->state.prev_attack_pressed = attack_pressed;
+            char_mvt_anim_state.state.prev_attack_pressed = attack_pressed;
         }
 
         // On guard trigger and is-guarding bool.
@@ -139,11 +132,11 @@ void BT::system::player_character_world_space_input()
                  input_handler.get_keyboard_key_state(BT_KEY_K).pressed)
             };
 
-            char_mvt_anim_state->input_mvt_state.on_guard_press =
-                (guard_pressed && !char_mvt_anim_state->state.prev_guard_pressed);
-            char_mvt_anim_state->input_mvt_state.is_guard_released = !guard_pressed;
+            char_mvt_anim_state.input_mvt_state.on_guard_press =
+                (guard_pressed && !char_mvt_anim_state.state.prev_guard_pressed);
+            char_mvt_anim_state.input_mvt_state.is_guard_released = !guard_pressed;
 
-            char_mvt_anim_state->state.prev_guard_pressed = guard_pressed;
+            char_mvt_anim_state.state.prev_guard_pressed = guard_pressed;
         }
 
         // On dodge trigger and is-dodging bool.
@@ -155,11 +148,11 @@ void BT::system::player_character_world_space_input()
                  input_handler.get_keyboard_key_state(BT_KEY_L).pressed)
             };
 
-            char_mvt_anim_state->input_mvt_state.on_dodge_press =
-                (dodge_pressed && !char_mvt_anim_state->state.prev_dodge_pressed);
-            char_mvt_anim_state->input_mvt_state.is_dodge_released = !dodge_pressed;
+            char_mvt_anim_state.input_mvt_state.on_dodge_press =
+                (dodge_pressed && !char_mvt_anim_state.state.prev_dodge_pressed);
+            char_mvt_anim_state.input_mvt_state.is_dodge_released = !dodge_pressed;
 
-            char_mvt_anim_state->state.prev_dodge_pressed = dodge_pressed;
+            char_mvt_anim_state.state.prev_dodge_pressed = dodge_pressed;
         }
 
         // On crouch trigger.
@@ -168,10 +161,10 @@ void BT::system::player_character_world_space_input()
             bool const crouch_pressed{ main_camera.is_follow_orbit() &&
                                        input_handler.get_keyboard_key_state(BT_KEY_Q).pressed };
 
-            char_mvt_anim_state->input_mvt_state.on_crouch =
-                (crouch_pressed && !char_mvt_anim_state->state.prev_crouch_pressed);
+            char_mvt_anim_state.input_mvt_state.on_crouch =
+                (crouch_pressed && !char_mvt_anim_state.state.prev_crouch_pressed);
 
-            char_mvt_anim_state->state.prev_crouch_pressed = crouch_pressed;
+            char_mvt_anim_state.state.prev_crouch_pressed = crouch_pressed;
         }
 
         // End of first iteration.
