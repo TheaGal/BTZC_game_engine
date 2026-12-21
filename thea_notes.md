@@ -1140,7 +1140,6 @@
     - [x] lamp post
 
 
-
 - [ ] create editor grids
     - [ ] make the option to have 0 timeout debug lines (so they delete every simulation loop tick)
         - would need to have a double buffer and then switch when done emplacing debug lines
@@ -1148,9 +1147,18 @@
     - [ ] allow for grids to have a bend over time (just worry about Y axis rotation)
         - at the center of the grid will have a blue line instead of a gray line and that is supposed to represent the uniform line, where the length between cells is exactly 1m
         - so at that line would be the best place to have a fence or something that will be going along the line
-- [ ] 
-
+- [ ] create prefab system
+    - create entity that has certain properties and then it can get created as a kind of "preset"
+    - ig it should just be named as "entity presets"
+- [ ] object placement
+    - [ ] using the grid, can press wasd + qe to move objects around and r to rotate objects in the y axis 45 degrees
+    - [ ] create an array modifier with grid unit offsets and a count so that repeated objects can get created this way instead of having to individually place objects
 - [ ] implement scene saving
+
+- [ ] DESIGN: using what you learned about the station diorama, figure out what areas you want
+    - [ ] make list of environments
+    - [ ] decide whether deferred rendering or forward
+        - it's probably gonna be deferred tbh
 
 - [ ] add additive anim and AFA
     - have AFA for additive anim, and it just plays the anim on top with AFA on top, and when the additive anim ends, the AFA ends too
@@ -1220,6 +1228,12 @@
 
 
 ## SOMEDAY
+
+- [ ] SOMEDAY: decouple the render and simulation loops and multithread it.
+    - ensure simulation loop runs at 60hz always (use precise wait and implement precise thread sleep)
+    - run render thread (at least windowing specific stuff)
+
+- [ ] SOMEDAY: track down all memory `new`/`delete` allocations in the render loop and eliminate them
 
 - [ ] SOMEDAY: move actual movement to after afa regions are processed to remove one-tick lag from certain things (like jump_up reeve, or just reeves in general i think)
     - well, it looks like it's not just reeves, it's just random stuff. ig the is_grounded event put in the event queue, but that's not quite this issue being pointed out.
