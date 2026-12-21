@@ -1139,11 +1139,26 @@
     - [x] concrete base (looks like a keycap) (holds up lamp posts and support beams for the buildings)
     - [x] lamp post
 
+
+
+- [ ] create editor grids
+    - [ ] make the option to have 0 timeout debug lines (so they delete every simulation loop tick)
+        - would need to have a double buffer and then switch when done emplacing debug lines
+        - and then there would need to be a deletion event at the start of the simulation loop
+    - [ ] allow for grids to have a bend over time (just worry about Y axis rotation)
+        - at the center of the grid will have a blue line instead of a gray line and that is supposed to represent the uniform line, where the length between cells is exactly 1m
+        - so at that line would be the best place to have a fence or something that will be going along the line
+- [ ] 
+
+- [ ] implement scene saving
+
 - [ ] add additive anim and AFA
     - have AFA for additive anim, and it just plays the anim on top with AFA on top, and when the additive anim ends, the AFA ends too
         - even if state set or state changes, the additive anim stays (so attach it to the animator itself)
     - if another additive anim comes in, it will immediately play, interrupting the currently playing additive anim (so if hp/posture changes happen have it be the first frame of the AFA)
     - to attach an additive anim, use `"watch_event_queue"` AFA func to watch an event queue, and then check the "additive animation" checkbox (when it's made) to additively add it
+    - THOUGHT: track the last recorded hit from a hurtcapsule and use it so that the same hit wont happen twice
+        - mmm but a spin attack would be nice. then, have a var override flag where allowing new additive anims is not allowed and during that region is the timing before another hurt will be registered
 
 - [ ] make camera rig for deathblow anim and posture break
     - see https://discord.com/channels/1563075165473083402/1573471576991469759
@@ -1262,3 +1277,11 @@
 - [x] vignette
 - exposure targeting depending on what you're looking at.
 - [x] tonemapping
+
+- indoor/outdoor
+    > i liked how OoT remake did their indoor/outdoor stuff, so this is moreso based off observations from the game
+    - have movable entities (e.g. playchar, a pot they're carrying, etc) have a regular shadow outdoors, but when the camera goes indoors, change to an indoor drop shadow
+    - something like a lamp swinging or something will have a dynamic shadow, and certain things will be a part of that
+        - it would be great if point lights and spot lights didn't intersect bc then dynamic objects could just have one shadow at a time
+        - or it could just have a best fit shadow?
+    > how the heck do you even design an art direction??? do you just have simple models and draw over them??
