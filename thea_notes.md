@@ -1140,6 +1140,35 @@
     - [x] lamp post
 
 
+- [ ] make collision mesh data
+    - [ ] plan out area themes
+        - is story needed at this point?
+    - [ ] create first world's basic world terrain
+        - similar to noclip's dark souls collision data
+        - QUESTION: should the terrain be made in blender or in engine?
+            - it would be easier w many more tools in blender
+            - but it may be bad for the collision in engine as a static mesh collider
+                - ok, so consulting google's ai it says that heightfields are lower on memory and constant lookup, but decimated static collision meshes are quicker at runtime but higher memory and slower cook time (bvh creation etc)
+            - DECISION: do static meshes made in blender
+        - DECISION: use meshshapes for everything specially in this grayboxing stage, then move to doing boxshapes when performance starts suffering (>=2ms)
+
+        > here is just for grayboxing
+        - [x] make drawing concepts of below:
+        - [ ] ~~ladder up to station roof~~
+            - instead, have apartment balcony, then train walking overpass to jump onto
+        - [ ] train top to jump onto
+        - [ ] opening between the trees to see a lit building (probably bridge view?)
+        - [ ] jump off and roll onto abandoned train platform
+        - [ ] climb up hill that opens up to the lit building as it crests and descends into it
+        - [x] playground in front of building where kid's dad is keeping guard at
+            - just made some playground props
+        - [ ] building where bottom floor is open and it's just village leader
+        - [ ] upper floors where people are in hiding, and the operation room
+            - (if made it up to the top, playchar will massacre everybody but then collapse and die at the end of it all)
+
+    - [ ] create building block architecture (e.g. arches, stone steps), and include those as placeable gameobjects
+
+
 - [ ] create editor grids
     - [ ] make the option to have 0 timeout debug lines (so they delete every simulation loop tick)
         - would need to have a double buffer and then switch when done emplacing debug lines
@@ -1228,6 +1257,9 @@
 
 
 ## SOMEDAY
+
+- [ ] move to deferred renderer with creating own draw calls (gpu driven rendering)
+    - A2R10G10B10_UNORM_PACK32 is supported 100.0% on vulkan >=1.3 (for viewspace normals)
 
 - [ ] SOMEDAY: decouple the render and simulation loops and multithread it.
     - ensure simulation loop runs at 60hz always (use precise wait and implement precise thread sleep)
